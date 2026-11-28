@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore The Desi Darbar at The Flavour Lounge — Biryani Bazaar and Karahi Kingdom cooked fresh to order.">
-  <title>The Desi Darbar | The Flavour Lounge</title>
+  <meta name="description" content="Explore Desi Dastarkhwan at The Flavour Lounge â€” Biryani Bazaar and Karahi Kingdom cooked fresh to order.">
+  <title>Desi Dastarkhwan | The Flavour Lounge</title>
 
   <!-- Google Fonts: Playfair Display & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,22 +78,16 @@
   </header>
 
   <main id="main-content">
-    <!-- 2. Shared Hero: The Desi Darbar -->
-    <section class="bistro-hero bistro-hero-common">
+    <!-- 2. Hero: Desi Dastarkhwan -->
+    <section class="bistro-hero">
       <div class="container position-relative">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <nav class="bistro-breadcrumb mb-0" aria-label="Breadcrumb">
-            <a href="../index.html">Home</a>
-            <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
-            <a href="menu.html">Menu</a>
-            <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
-            <span class="text-offwhite">The Desi Darbar</span>
-          </nav>
-
-          <a href="chinese.html" class="btn btn-bistro-outline btn-sm">
-            <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Switch to Chinese
-          </a>
-        </div>
+        <nav class="bistro-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
+          <a href="menu.html">Menu</a>
+          <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
+          <span class="text-offwhite">Desi Dastarkhwan</span>
+        </nav>
 
         <span class="bistro-eyebrow">
           <i class="bi bi-fire" aria-hidden="true"></i>
@@ -101,84 +95,76 @@
         </span>
 
         <h1 class="bistro-hero-title">
-          The <span>Desi Darbar</span>
+          <span>Desi</span> Dastarkhwan
         </h1>
 
         <p class="bistro-hero-subtitle mb-4">
-          Fragrant saffron biryanis, sizzling iron-wok karahis, rich curries, clay-oven breads, sides, and sizzling Chinese favourites cooked fresh to order.
+          Fragrant saffron-steamed biryanis and sizzling iron-wok karahis cooked fresh to order
+          with whole ground Pakistani spices.
         </p>
 
-        <div class="d-flex flex-wrap gap-3 bistro-hero-nav">
+        <div class="d-flex flex-wrap gap-3">
           <a href="#biryani" class="btn btn-bistro-primary">
             <i class="bi bi-stars me-2" aria-hidden="true"></i>Biryani Bazaar
           </a>
           <a href="#karahi" class="btn btn-bistro-outline">
             <i class="bi bi-fire me-2" aria-hidden="true"></i>Karahi Kingdom
           </a>
-          <a href="rice-curry.html" class="btn btn-bistro-outline">
-            <i class="bi bi-cup-hot me-2" aria-hidden="true"></i>Rice and Curry
-          </a>
-          <a href="tandoor-breads.html" class="btn btn-bistro-outline">
-            <i class="bi bi-disc me-2" aria-hidden="true"></i>Tandoor
-          </a>
-          <a href="sides-addons.html" class="btn btn-bistro-outline">
-            <i class="bi bi-basket2 me-2" aria-hidden="true"></i>Side Add-ons
-          </a>
-          <a href="chinese.html" class="btn btn-bistro-outline">
-            <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Chinese
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- Common Cross-Category Search Controls -->
-    <section class="pt-5 pb-2" aria-label="Search All Dishes">
+    <!-- Search & Category Filter Controls -->
+    <section class="pt-5 pb-2" aria-label="Search and Filter Desi Dishes">
       <div class="container">
-        <div class="desi-controls-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
-          <div class="search-wrap flex-grow-1">
-            <label for="dish-search-input" class="visually-hidden">Search dishes across all categories</label>
-            <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
-            <input
-              type="search"
-              id="dish-search-input"
-              class="form-control desi-search-box"
-              placeholder="Search any dish across all categories..."
-              autocomplete="off"
-              data-global-search-input
-            >
+        <div class="desi-controls-bar d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+          <!-- Category Filter Buttons -->
+          <div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Filter by Desi dish type">
+            <button type="button" class="filter-btn active" data-desi-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-desi-filter="biryani" aria-pressed="false">
+              Biryani
+            </button>
+            <button type="button" class="filter-btn" data-desi-filter="karahi" aria-pressed="false">
+              Karahi
+            </button>
           </div>
-          <div class="small text-offwhite-muted text-nowrap">
-            Showing <strong id="desi-visible-count" class="text-gold" data-global-search-count>0</strong> dishes
+
+          <!-- Search Input & Visible Dish Count -->
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+            <div class="search-wrap">
+              <label for="dish-search-input" class="visually-hidden">Search biryani or karahi dishes</label>
+              <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="dish-search-input"
+                class="form-control desi-search-box"
+                placeholder="Search biryani or karahi..."
+                autocomplete="off"
+              >
+            </div>
+            <div class="small text-offwhite-muted text-nowrap">
+              Showing <strong id="desi-visible-count" class="text-gold">0</strong> dishes
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Global Search Empty State ("No dishes found") -->
-    <section id="global-no-dishes-message" class="py-4 d-none" aria-live="polite">
+    <!-- Empty Search State ("No dishes found") -->
+    <section id="no-dishes-message" class="py-4 d-none" aria-live="polite">
       <div class="container">
         <div class="desi-no-results">
           <i class="bi bi-search text-gold fs-2 d-block mb-2" aria-hidden="true"></i>
           <h2 class="h4 mb-2">No dishes found</h2>
           <p class="text-offwhite-muted mb-3">
-            No dish matched your current search across any category. Try another dish name or reset your search.
+            No biryani or karahi matched your current search. Try another dish name or reset your filters.
           </p>
-          <button type="button" id="global-reset-search-btn" class="btn btn-bistro-primary btn-sm">
+          <button type="button" id="reset-filters-btn" class="btn btn-bistro-primary btn-sm">
             Show All Dishes
           </button>
         </div>
-      </div>
-    </section>
-
-    <!-- Cross-Category Search Results -->
-    <section id="global-search-results" class="section-padding py-4 pb-5 global-search-section d-none" aria-labelledby="global-search-heading">
-      <div class="container">
-        <div class="mb-4">
-          <span class="section-eyebrow">All Categories</span>
-          <h2 id="global-search-heading" class="section-heading">Search Results</h2>
-          <div class="section-divider"></div>
-        </div>
-        <div class="row g-4" id="global-search-grid"></div>
       </div>
     </section>
 
@@ -237,7 +223,7 @@
           <div class="customizer-dish-summary d-flex align-items-center gap-3 mb-4">
             <img
               id="customizer-dish-image"
-              src="../images/Wajeeha 3304/Karachi Biryani.png"
+              src="../images/Karachi Biryani.png"
               alt="Selected dish preview"
               class="customizer-dish-thumb"
             >
@@ -304,7 +290,7 @@
           <!-- Question 2: Portion Size -->
           <fieldset class="customizer-fieldset mb-4">
             <legend class="customizer-question-label">
-              <span>2. Portion Size — Select your portion</span>
+              <span>2. Portion Size â€” Select your portion</span>
               <span class="customizer-required-tag">Required</span>
             </legend>
             <div class="row g-2" role="radiogroup" aria-label="Select your portion">
@@ -335,7 +321,7 @@
           <!-- Question 3: Aaloo Option (Biryani Only) -->
           <fieldset id="customizer-aloo-section" class="customizer-fieldset mb-0">
             <legend class="customizer-question-label">
-              <span>3. Aaloo Option — Do you want Aloo in your Biryani?</span>
+              <span>3. Aaloo Option â€” Do you want Aloo in your Biryani?</span>
               <span class="customizer-required-tag">Required</span>
             </legend>
             <div class="row g-2" role="radiogroup" aria-label="Do you want Aloo in your Biryani?">
@@ -414,15 +400,15 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body py-4">
-          <p class="mb-0 fs-5">Order naan along with your karahi!</p>
+          <p class="mb-0 fs-5">You can't eat karahi with a spoon. Order naan?</p>
         </div>
         <div class="modal-footer">
-          <button type="button" id="naan-no-btn" class="btn btn-bistro-secondary" data-bs-dismiss="modal">
+          <button type="button" id="naan-no-btn" class="btn btn-bistro-secondary">
             No I'm good
           </button>
-          <a href="tandoor-breads.html" id="naan-yes-btn" class="btn btn-bistro-primary">
+          <button type="button" id="naan-yes-btn" class="btn btn-bistro-primary">
             Yeah sure
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -457,9 +443,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon – Thu: 12:00 PM – 10:30 PM</li>
-            <li>Fri – Sat: 12:00 PM – 11:30 PM</li>
-            <li>Sunday: 1:00 PM – 10:00 PM</li>
+            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
+            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
+            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
           </ul>
         </div>
 
@@ -498,9 +484,8 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <!-- Shared Cart Helper & Cross-Category Search -->
+  <!-- Shared Cart Helper -->
   <script src="../js/cart.js"></script>
-  <script src="../js/menu-search.js"></script>
   <!-- Desi Dastarkhwan Page Script -->
   <script src="../js/desi.js"></script>
 </body>

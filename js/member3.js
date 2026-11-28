@@ -286,7 +286,8 @@
     });
 
     if (countEl) {
-      countEl.textContent = String(filtered.length);
+      countEl.textContent = filtered.length +
+        (filtered.length === 1 ? ' Dish Available' : ' Dishes Available');
     }
 
     grid.innerHTML = '';
@@ -455,7 +456,7 @@
 
     updateView('All');
 
-    if (searchInput && !window.FlavourGlobalSearchActive) {
+    if (searchInput) {
       searchInput.addEventListener('input', function () {
         currentSearch = this.value;
 

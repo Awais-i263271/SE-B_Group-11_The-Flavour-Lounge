@@ -191,60 +191,9 @@
     });
   }
 
-  /**
-   * Smoothly scroll to a target hash section while accounting for the sticky navbar height.
-   * @param {string} hashValue
-   */
-  function smoothScrollToHash(hashValue) {
-    if (!hashValue || hashValue.charAt(0) !== '#' || hashValue.length < 2) {
-      return false;
-    }
-
-    let target = null;
-    try {
-      target = document.querySelector(hashValue);
-    } catch (err) {
-      return false;
-    }
-
-    if (!target) {
-      return false;
-    }
-
-    const navbar = document.querySelector('.navbar-flavour, .navbar-bistro');
-    const navbarHeight = navbar ? navbar.offsetHeight : 0;
-    const offsetTop = target.getBoundingClientRect().top + global.scrollY - navbarHeight - 16;
-
-    global.scrollTo({
-      top: Math.max(0, offsetTop),
-      behavior: 'smooth'
-    });
-    return true;
-  }
-
   if (typeof document !== 'undefined') {
     document.addEventListener('DOMContentLoaded', function () {
       updateCartBadge();
-
-      document.addEventListener('click', function (event) {
-        const anchor = event.target.closest('a[href^="#"]');
-        if (!anchor || anchor.hasAttribute('data-bs-toggle')) {
-          return;
-        }
-        const hashValue = anchor.getAttribute('href');
-        if (hashValue && hashValue.length > 1 && smoothScrollToHash(hashValue)) {
-          event.preventDefault();
-          if (global.history && typeof global.history.pushState === 'function') {
-            global.history.pushState(null, '', hashValue);
-          }
-        }
-      });
-
-      if (global.location && global.location.hash && global.location.hash.length > 1) {
-        global.setTimeout(function () {
-          smoothScrollToHash(global.location.hash);
-        }, 60);
-      }
     });
   }
 
