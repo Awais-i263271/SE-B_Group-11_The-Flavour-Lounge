@@ -31,6 +31,11 @@
 }
 
 /* Base Theme Safeguards (matches css/style.css on 26i-3271) */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-charcoal);
@@ -391,6 +396,10 @@ h1, h2, h3, h4, h5, h6,
 .m3-catalog-section {
   padding: 3.5rem 0 4.5rem;
   background-color: var(--color-charcoal);
+}
+
+.m3-catalog-section .section-divider {
+  margin: 0 0 1.25rem;
 }
 
 .m3-filter-bar {
