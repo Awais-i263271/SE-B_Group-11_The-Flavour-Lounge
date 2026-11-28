@@ -6,6 +6,10 @@
 **Project Category:** Web Design & Frontend Development Prototype (E-Commerce / Hospitality)  
 
 ---
+## 🌐 Website Live Link
+👉 **[Open Live Website — The Flavour Lounge](https://awais-i263271.github.io/SE-B_Group-11_The-Flavour-Lounge/)**
+
+---
 
 ## 1. Project Statement & Objective
 ### Problem Statement
