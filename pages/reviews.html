@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read verified guest reviews and share your dining experience at The Flavour Lounge.">
     <title>Customer Testimonials | The Flavour Lounge</title>
 
     <!-- Google Fonts: Playfair Display & Poppins (shared with index.html) -->
@@ -80,47 +81,55 @@
     </header>
 
     <!-- Semantic Main Content Area -->
-    <main id="main-content" class="section-padding">
-        <div class="container">
+    <main id="main-content">
 
-            <!-- Page Heading Section -->
-            <section class="text-center mb-4">
-                <span class="section-eyebrow">
-                    <i class="bi bi-chat-quote me-1" aria-hidden="true"></i>Guest Voices
-                </span>
-                <h1 class="hero-title mt-2 mb-2">
-                    Customer Testimonials
-                </h1>
-                <div class="section-divider"></div>
-                <p class="text-muted mx-auto reviews-subtitle mb-0">
-                    Read honest feedback from our dine-in and delivery guests across our signature Pakistani dishes.
-                </p>
-            </section>
+        <!-- Hero Section (Aligned with about.html) -->
+        <section class="page-hero" aria-labelledby="reviews-heading">
+            <div class="container position-relative">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <span class="page-hero-pill">
+                            <i class="bi bi-chat-quote" aria-hidden="true"></i>Guest Voices
+                        </span>
+                        <h1 id="reviews-heading" class="hero-title">
+                            Customer <span>Testimonials</span>
+                        </h1>
+                        <p class="hero-subtitle mb-0">
+                            Read honest feedback from our dine-in and delivery guests across our signature Pakistani dishes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-            <!-- Overall Rating Summary Card -->
-            <section class="mb-5" aria-label="Overall Rating Summary">
-                <div class="rating-summary-card mx-auto text-center">
-                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
-                        <div>
-                            <span id="avgRatingValue" class="avg-rating-number">0.0</span>
-                            <span class="text-muted small">/ 5.0</span>
-                        </div>
-                        <div class="text-sm-start">
-                            <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
-                            <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
-                                <!-- Stars rendered dynamically by js/reviews.js -->
+        <!-- Reviews Content Section -->
+        <section class="page-section-espresso" aria-label="Customer Reviews and Submission">
+            <div class="container">
+
+                <!-- Overall Rating Summary Card -->
+                <div class="mb-5" aria-label="Overall Rating Summary">
+                    <div class="rating-summary-card mx-auto text-center">
+                        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                            <div>
+                                <span id="avgRatingValue" class="avg-rating-number">0.0</span>
+                                <span class="text-muted small">/ 5.0</span>
                             </div>
-                            <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
-                                0 Reviews
-                            </p>
+                            <div class="text-sm-start">
+                                <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
+                                <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
+                                    <!-- Stars rendered dynamically by js/reviews.js -->
+                                </div>
+                                <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
+                                    0 Reviews
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <!-- Submit Your Review Form (above the testimonials) -->
-            <section class="mb-5" aria-label="Submit Your Review">
-                <div class="review-form-card mx-auto">
+                <!-- Submit Your Review Form (above the testimonials) -->
+                <div class="mb-5" aria-label="Submit Your Review">
+                    <div class="review-form-card mx-auto">
                     <h2 class="h3 mb-1">Submit Your Review</h2>
                     <p class="text-muted small mb-4">
                         Share your dining experience with The Flavour Lounge. Fields marked with * are required.
@@ -258,39 +267,41 @@
 
                         </div>
                     </form>
-                </div>
-            </section>
-
-            <!-- Filter Buttons and Sort Dropdown -->
-            <section class="mb-4" aria-label="Filter and Sort Reviews">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 controls-bar">
-                    <!-- Star Filter Pills -->
-                    <div class="d-flex flex-wrap justify-content-center gap-2" id="ratingFilters" role="group" aria-label="Filter reviews by rating">
-                        <button type="button" class="btn filter-btn active" data-filter="all">All</button>
-                        <button type="button" class="btn filter-btn" data-filter="5">5 stars</button>
-                        <button type="button" class="btn filter-btn" data-filter="4">4 stars</button>
-                        <button type="button" class="btn filter-btn" data-filter="3-below">3 stars and below</button>
-                    </div>
-
-                    <!-- Sort Dropdown -->
-                    <div class="d-flex align-items-center gap-2">
-                        <label for="sortReviews" class="small fw-semibold sort-label mb-0">Sort by:</label>
-                        <select id="sortReviews" class="form-select form-select-sm sort-select" aria-label="Sort reviews">
-                            <option value="newest" selected>Newest</option>
-                            <option value="highest">Highest rated</option>
-                        </select>
                     </div>
                 </div>
-            </section>
 
-            <!-- Bootstrap Grid where review cards are rendered by JavaScript -->
-            <section aria-label="Customer Reviews List">
-                <div id="reviewsGrid" class="row g-4">
-                    <!-- Review cards are injected dynamically from js/reviews.js -->
+                <!-- Filter Buttons and Sort Dropdown -->
+                <div class="mb-4" aria-label="Filter and Sort Reviews">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 controls-bar">
+                        <!-- Star Filter Pills -->
+                        <div class="d-flex flex-wrap justify-content-center gap-2" id="ratingFilters" role="group" aria-label="Filter reviews by rating">
+                            <button type="button" class="btn filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="btn filter-btn" data-filter="5">5 stars</button>
+                            <button type="button" class="btn filter-btn" data-filter="4">4 stars</button>
+                            <button type="button" class="btn filter-btn" data-filter="3-below">3 stars and below</button>
+                        </div>
+
+                        <!-- Sort Dropdown -->
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="sortReviews" class="small fw-semibold sort-label mb-0">Sort by:</label>
+                            <select id="sortReviews" class="form-select form-select-sm sort-select" aria-label="Sort reviews">
+                                <option value="newest" selected>Newest</option>
+                                <option value="highest">Highest rated</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-            </section>
 
-        </div>
+                <!-- Bootstrap Grid where review cards are rendered by JavaScript -->
+                <div aria-label="Customer Reviews List">
+                    <div id="reviewsGrid" class="row g-4">
+                        <!-- Review cards are injected dynamically from js/reviews.js -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- Bootstrap Success Toast Notification -->
@@ -332,9 +343,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
-            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
-            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
+            <li>Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM</li>
+            <li>Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM</li>
+            <li>Sunday: 1:00 PM &ndash; 10:00 PM</li>
           </ul>
         </div>
 
@@ -366,8 +377,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 

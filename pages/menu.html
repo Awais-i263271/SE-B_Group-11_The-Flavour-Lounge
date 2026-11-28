@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore The Flavour Lounge menu categories â€” The Desi Darbar, Chinese Dragon's Chicken, and Most Loved This Week.">
+  <meta name="description" content="Explore The Flavour Lounge menu categories &mdash; The Desi Darbar, Chinese Dragon's Chicken, and Most Loved This Week.">
   <title>Menu Categories | The Flavour Lounge</title>
 
   <!-- Google Fonts: Playfair Display & Poppins -->
@@ -77,36 +77,36 @@
   </header>
 
   <main id="main-content">
-    <!-- 2. Hero Section (Compact with Desi & Chinese quick-jump buttons) -->
-    <section class="bistro-hero bistro-hero-compact">
+    <!-- 2. Hero Section (Aligned with about.html) -->
+    <section class="page-hero" aria-labelledby="menu-hero-heading">
       <div class="container position-relative">
-        <nav class="bistro-breadcrumb" aria-label="Breadcrumb">
+        <nav class="bistro-breadcrumb mb-3" aria-label="Breadcrumb">
           <a href="../index.html">Home</a>
           <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
           <span class="text-offwhite">Menu Categories</span>
         </nav>
 
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
           <div>
-            <span class="bistro-eyebrow">
+            <span class="page-hero-pill">
               <i class="bi bi-stars" aria-hidden="true"></i>
               Freshly Prepared &amp; Delivered Hot
             </span>
 
-            <h1 class="bistro-hero-title mb-2">
-              What's Your <span>Craving Today?</span>
+            <h1 id="menu-hero-heading" class="hero-title mb-3">
+              What&rsquo;s Your <span>Craving Today?</span>
             </h1>
 
-            <p class="bistro-hero-subtitle mb-0">
+            <p class="hero-subtitle mb-0">
               Choose a kitchen below and explore handcrafted dishes made fresh to order.
             </p>
           </div>
 
-          <div class="d-flex flex-wrap gap-2 flex-shrink-0" role="group" aria-label="Jump to kitchen category">
-            <a href="#desi-darbar" class="btn btn-bistro-primary menu-jump-btn">
+          <div class="d-flex flex-wrap gap-3 flex-shrink-0" role="group" aria-label="Jump to kitchen category">
+            <a href="#desi-darbar" class="btn btn-flavour-primary menu-jump-btn">
               <i class="bi bi-fire me-2" aria-hidden="true"></i>Desi
             </a>
-            <a href="#chinese-dragon" class="btn btn-bistro-outline menu-jump-btn">
+            <a href="#chinese-dragon" class="btn btn-flavour-outline menu-jump-btn">
               <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Chinese
             </a>
           </div>
@@ -115,12 +115,12 @@
     </section>
 
     <!-- 3. The Desi Darbar (4 enlarged category boxes, 2 per row, rendered by js/menu.js) -->
-    <section id="desi-darbar" class="section-padding pb-4" aria-labelledby="desi-darbar-heading">
+    <section id="desi-darbar" class="page-section-espresso" aria-labelledby="desi-darbar-heading">
       <div class="container">
-        <div class="mb-4">
+        <div class="text-center mb-5">
           <span class="section-eyebrow">Pakistani Heritage Kitchens</span>
           <h2 id="desi-darbar-heading" class="section-heading">The Desi Darbar</h2>
-          <div class="section-divider"></div>
+          <div class="section-divider section-divider-center"></div>
         </div>
 
         <div class="row g-4" id="desi-darbar-grid"></div>
@@ -128,7 +128,7 @@
     </section>
 
     <!-- 4. Full-Width Chinese Category Box (rendered by js/menu.js) -->
-    <section id="chinese-dragon" class="section-padding py-4" aria-labelledby="chinese-dragon-heading">
+    <section id="chinese-dragon" class="page-section-charcoal pb-4" aria-labelledby="chinese-dragon-heading">
       <div class="container">
         <h2 id="chinese-dragon-heading" class="visually-hidden">Chinese Dragon's Chicken Category</h2>
         <div id="chinese-feature-container"></div>
@@ -136,12 +136,12 @@
     </section>
 
     <!-- 5. Most Loved This Week (6 dish cards rendered by js/menu.js) -->
-    <section class="section-padding pt-4" aria-labelledby="most-loved-heading">
+    <section class="page-section-charcoal pt-4" aria-labelledby="most-loved-heading">
       <div class="container">
-        <div class="mb-4">
+        <div class="text-center mb-5">
           <span class="section-eyebrow">Guest Favourites</span>
           <h2 id="most-loved-heading" class="section-heading">Most Loved This Week</h2>
-          <div class="section-divider"></div>
+          <div class="section-divider section-divider-center"></div>
         </div>
 
         <div class="row g-4" id="most-loved-grid"></div>
@@ -178,9 +178,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
-            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
-            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
+            <li>Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM</li>
+            <li>Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM</li>
+            <li>Sunday: 1:00 PM &ndash; 10:00 PM</li>
           </ul>
         </div>
 
@@ -212,8 +212,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 
