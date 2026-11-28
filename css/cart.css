@@ -1,11 +1,19 @@
 /* ==========================================================================
    The Flavour Lounge - Shopping Cart Page Styles
    Reuses shared CSS variables from css/style.css (no hard-coded colours)
+   Mobile-first responsive design supporting screen widths down to 360px
    ========================================================================== */
 
-.cart-subtitle { max-width: 38rem; }
+/* Prevent horizontal overflow across all mobile screens */
+html, body {
+    overflow-x: hidden;
+}
 
-/* ── Cart Item Row Card ──────────────────────────────────────────────────── */
+.cart-subtitle {
+    max-width: 38rem;
+}
+
+/* ── Cart Item Row & Card ────────────────────────────────────────────────── */
 .cart-item-row {
     background-color: var(--color-white);
     color: var(--color-text);
@@ -28,7 +36,6 @@
     border-radius: var(--radius-md);
     background-color: var(--color-cream-dark);
     border: 1px solid color-mix(in srgb, var(--color-maroon) 15%, transparent);
-    /* shrink gracefully on 360px */
     flex-shrink: 0;
 }
 
@@ -51,7 +58,7 @@
     font-size: 1.1rem;
 }
 
-/* ── Quantity Control (+/- buttons) ─────────────────────────────────────── */
+/* ── Quantity Control (+/- buttons) with 44x44px touch targets ──────────── */
 .qty-control {
     display: inline-flex;
     align-items: center;
@@ -62,21 +69,25 @@
     padding: 0.2rem 0.45rem;
 }
 
+/* Accessible 44x44px touch target for minus and plus buttons */
 .btn-qty {
     background-color: var(--color-orange);
     color: var(--color-offwhite);
     border: none;
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
     border-radius: 6px;
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     line-height: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: background-color var(--transition-base);
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 .btn-qty:hover,
@@ -91,13 +102,13 @@
 }
 
 .qty-value {
-    min-width: 26px;
+    min-width: 28px;
     text-align: center;
     font-weight: 600;
-    color: var(--color-offwhite);
+    color: var(--color-text);
 }
 
-/* Inline quantity limit error (aria-live="polite" is on the div in HTML) */
+/* Inline quantity limit error announcement */
 .qty-error {
     color: var(--color-maroon);
     font-size: 0.8rem;
@@ -105,7 +116,7 @@
     min-height: 1.2rem;
 }
 
-/* Remove button – 44px min touch target */
+/* Remove button – at least 44x44px touch target */
 .btn-remove {
     background-color: transparent;
     color: var(--color-maroon);
@@ -113,10 +124,16 @@
     font-weight: 600;
     font-size: 0.86rem;
     min-height: 44px;
+    min-width: 44px;
     padding: 0.4rem 0.85rem;
     border-radius: 50rem;
     transition: all var(--transition-base);
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
 .btn-remove:hover,
@@ -140,7 +157,9 @@
     box-shadow: var(--shadow-soft);
 }
 
-.summary-label { color: var(--color-offwhite-muted); }
+.summary-label {
+    color: var(--color-offwhite-muted);
+}
 
 .summary-discount-label,
 .summary-discount-value {
@@ -152,7 +171,6 @@
     border-color: color-mix(in srgb, var(--color-maroon) 15%, transparent);
 }
 
-/* aria-live region for cart totals */
 .summary-total {
     color: var(--color-gold);
     font-family: var(--font-heading);
@@ -161,12 +179,15 @@
 }
 
 /* ── Promo Code Input ────────────────────────────────────────────────────── */
-.promo-label { color: var(--color-maroon); }
+.promo-label {
+    color: var(--color-maroon);
+}
 
 .promo-input {
     background-color: var(--color-cream);
     color: var(--color-text);
     border: 1px solid color-mix(in srgb, var(--color-maroon) 25%, transparent);
+    font-size: 1rem; /* 16px font-size prevents iOS mobile auto-zooming */
 }
 
 .promo-input:focus {
@@ -177,7 +198,6 @@
     outline: none;
 }
 
-/* aria-live error/success region */
 .promo-message {
     font-size: 0.84rem;
     font-weight: 600;
@@ -187,10 +207,12 @@
 .promo-message.is-error  { color: var(--color-maroon); }
 .promo-message.is-success { color: var(--color-orange); }
 
-/* ── Primary & Outline Buttons – 44px min height ─────────────────────────── */
+/* ── Buttons – 44px min height ───────────────────────────────────────────── */
 .btn-flavour-primary,
-.btn-flavour-outline {
+.btn-flavour-outline,
+.btn-flavour-maroon {
     min-height: 44px;
+    touch-action: manipulation;
 }
 
 .btn-flavour-primary:focus-visible,
@@ -203,10 +225,11 @@
 /* Disabled "Proceed to Checkout" state */
 .btn-flavour-primary.disabled,
 .btn-flavour-primary[aria-disabled="true"] {
-    opacity: 0.4;
+    opacity: 0.45;
     pointer-events: none;
     transform: none;
     box-shadow: none;
+    cursor: not-allowed;
 }
 
 /* ── Empty Cart Card ─────────────────────────────────────────────────────── */
@@ -218,21 +241,315 @@
     box-shadow: var(--shadow-soft);
 }
 
-.empty-cart-title  { color: var(--color-maroon); }
-.empty-cart-badge  { color: var(--color-orange); font-weight: 600; font-size: 0.9rem; }
+.empty-cart-title { color: var(--color-maroon); }
+.empty-cart-badge { color: var(--color-orange); font-weight: 600; font-size: 0.9rem; }
 
-/* ── Responsive breakpoints ─────────────────────────────────────────────── */
-@media (max-width: 575.98px) {
-    .cart-item-row .row > div {
-        width: 100%;
-    }
-
-    .qty-control { width: 100%; justify-content: center; }
-    .btn-remove  { width: 100%; text-align: center; }
-
-    .cart-summary-card { padding: 1.25rem; }
+/* ── Toast Notification for Item Removal & Undo ──────────────────────────── */
+#cartToast {
+    background-color: var(--color-maroon);
+    color: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
-@media (max-width: 991.98px) {
-    .cart-summary-card { margin-top: 1rem; }
+.cart-toast-container {
+    bottom: 1.5rem;
+    z-index: 1090;
+    width: calc(100% - 2rem);
+    max-width: 400px;
+}
+
+.btn-undo {
+    background-color: var(--color-gold);
+    color: var(--color-maroon);
+    border: none;
+    min-height: 44px;
+    min-width: 64px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-base), color var(--transition-base);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.btn-undo:hover,
+.btn-undo:focus-visible {
+    background-color: var(--color-orange);
+    color: var(--color-white);
+    outline: 2px solid var(--color-white);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   CSS Media Queries
+   ========================================================================== */
+
+/* ── 1. Desktop Layout (Screens >= 768px): Desktop remains unchanged ───── */
+@media (min-width: 768px) {
+    .cart-item-card {
+        display: grid;
+        grid-template-columns: 80px minmax(180px, 5fr) minmax(140px, 3fr) minmax(100px, 2fr) minmax(100px, 2fr);
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .cart-item-media {
+        grid-column: 1;
+    }
+
+    .cart-item-img {
+        width: 80px;
+        height: 64px;
+    }
+
+    /* Subgrid-like flattening so children line up in the grid columns */
+    .cart-item-details {
+        display: contents;
+    }
+
+    .cart-item-title-group {
+        grid-column: 2;
+    }
+
+    .cart-item-qty-group {
+        grid-column: 3;
+        text-align: center;
+    }
+
+    .cart-item-qty-group .qty-control {
+        margin: 0 auto;
+    }
+
+    .cart-item-total-group {
+        grid-column: 4;
+        text-align: right;
+    }
+
+    .cart-item-remove-group {
+        grid-column: 5;
+        text-align: right;
+    }
+
+    /* Order summary is always visible in full on desktop */
+    #summaryAccordionCollapse.collapse {
+        display: block !important;
+        height: auto !important;
+        visibility: visible !important;
+    }
+
+    /* Mobile sticky bar is hidden on desktop */
+    .mobile-sticky-bar {
+        display: none !important;
+    }
+}
+
+/* ── 2. Mobile Layout (Screens < 768px): Compact card & mobile controls ─── */
+@media (max-width: 767.98px) {
+    /* Page bottom padding prevents mobile sticky bar from obscuring content */
+    body {
+        padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Compact card with photo on left and details on right */
+    .cart-item-row {
+        padding: 0.9rem;
+    }
+
+    .cart-item-card {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 0.85rem;
+    }
+
+    /* Photo on the left */
+    .cart-item-media {
+        flex-shrink: 0;
+    }
+
+    .cart-item-img {
+        width: 84px;
+        height: 84px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+    }
+
+    /* Name, unit price, quantity controls and line total stacked on right */
+    .cart-item-details {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0; /* Prevents text overflow */
+        gap: 0.45rem;
+    }
+
+    .cart-item-name {
+        font-size: 0.98rem;
+        line-height: 1.25;
+        margin-bottom: 0.15rem;
+    }
+
+    .unit-price {
+        font-size: 0.82rem;
+    }
+
+    .cart-item-qty-group .qty-control {
+        width: fit-content;
+    }
+
+    .cart-item-total-group {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        font-size: 0.95rem;
+    }
+
+    .cart-item-total-group .line-total {
+        font-size: 1.05rem;
+    }
+
+    .cart-item-remove-group {
+        margin-top: 0.2rem;
+    }
+
+    .cart-item-remove-group .btn-remove {
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 0.84rem;
+        padding: 0.4rem 0.85rem;
+    }
+
+    /* ── Mobile Order Summary Accordion ─────────────────────────────────── */
+    .cart-summary-card {
+        padding: 1.1rem;
+        margin-top: 1rem;
+    }
+
+    .summary-accordion-toggle {
+        background-color: var(--color-cream);
+        color: var(--color-maroon);
+        border: 1px solid color-mix(in srgb, var(--color-maroon) 20%, transparent);
+        border-radius: var(--radius-md);
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: background-color var(--transition-base), color var(--transition-base);
+    }
+
+    .summary-accordion-toggle:hover,
+    .summary-accordion-toggle:focus-visible {
+        background-color: var(--color-cream-dark);
+        outline: 3px solid var(--color-gold);
+        outline-offset: 2px;
+    }
+
+    .summary-accordion-toggle .accordion-arrow {
+        transition: transform var(--transition-base);
+        font-size: 1rem;
+    }
+
+    .summary-accordion-toggle[aria-expanded="true"] .accordion-arrow {
+        transform: rotate(180deg);
+    }
+
+    /* ── Mobile Sticky Bottom Checkout Bar ───────────────────────────────── */
+    .mobile-sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+        background-color: var(--color-white);
+        border-top: 1px solid color-mix(in srgb, var(--color-maroon) 15%, transparent);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.1);
+        padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px)) 1rem;
+    }
+
+    .mobile-sticky-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .mobile-sticky-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        line-height: 1;
+        margin-bottom: 2px;
+    }
+
+    .mobile-sticky-total {
+        color: var(--color-gold);
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.1;
+    }
+
+    .mobile-checkout-btn {
+        min-height: 44px;
+        min-width: 155px;
+        padding: 0.55rem 1rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Toast Container position above sticky bar on mobile */
+    .cart-toast-container {
+        bottom: calc(75px + env(safe-area-inset-bottom, 0px)) !important;
+        width: calc(100% - 1.5rem);
+        max-width: 360px;
+    }
+}
+
+/* ── 3. Ultra-compact mobile screens (375px and down to 360px) ───────────── */
+@media (max-width: 375px) {
+    .cart-item-row {
+        padding: 0.75rem;
+    }
+
+    .cart-item-card {
+        gap: 0.65rem;
+    }
+
+    .cart-item-img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .cart-item-name {
+        font-size: 0.92rem;
+    }
+
+    .unit-price {
+        font-size: 0.8rem;
+    }
+
+    /* Maintain accessible 44x44px touch targets on smaller screens */
+    .btn-qty {
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .qty-control {
+        gap: 0.2rem;
+        padding: 0.15rem 0.3rem;
+    }
+
+    .mobile-checkout-btn {
+        min-width: 135px;
+        font-size: 0.88rem;
+        padding: 0.5rem 0.75rem;
+    }
 }
