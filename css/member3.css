@@ -460,6 +460,8 @@ h1, h2, h3, h4, h5, h6,
   border: 1px solid var(--color-border-subtle);
   border-radius: 1.25rem;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -537,14 +539,20 @@ h1, h2, h3, h4, h5, h6,
 
 .m3-dish-body {
   padding: 1.4rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
 }
 
+.m3-dish-category,
 .m3-category-tag {
+  display: inline-block;
   color: var(--color-gold);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
 }
 
 .m3-rating {
@@ -561,13 +569,40 @@ h1, h2, h3, h4, h5, h6,
   margin-bottom: 0.55rem;
 }
 
+.m3-dish-description,
 .m3-dish-desc {
   color: var(--color-offwhite-muted);
   font-size: 0.92rem;
   line-height: 1.6;
+  margin-bottom: 0.95rem;
+  flex: 1 1 auto;
 }
 
+.m3-dish-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-offwhite-muted);
+  margin-bottom: 0.95rem;
+}
+
+.m3-dish-meta span:last-child {
+  color: var(--color-gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.m3-dish-footer,
 .m3-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--color-border-subtle);
 }
@@ -588,8 +623,23 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .m3-add-btn {
-  padding: 0.6rem 1.2rem;
+  background-color: #ff6b00;
+  border: none;
+  color: #120f0d;
+  border-radius: 50px;
+  padding: 10px 20px;
   font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.m3-add-btn:hover,
+.m3-add-btn:focus-visible {
+  background-color: var(--color-gold);
+  color: #120f0d;
 }
 
 /* Bottom Cross-Category Strip */

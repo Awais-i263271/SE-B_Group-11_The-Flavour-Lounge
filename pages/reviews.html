@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -30,9 +30,12 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -86,8 +89,8 @@
         <!-- Hero Section (Aligned with about.html) -->
         <section class="page-hero" aria-labelledby="reviews-heading">
             <div class="container position-relative">
-                <div class="row align-items-center">
-                    <div class="col-lg-8">
+                <div class="reviews-hero-flex" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+                    <div style="flex: 1 1 360px;">
                         <span class="page-hero-pill">
                             <i class="bi bi-chat-quote" aria-hidden="true"></i>Guest Voices
                         </span>
@@ -98,6 +101,27 @@
                             Read honest feedback from our dine-in and delivery guests across our signature Pakistani dishes.
                         </p>
                     </div>
+
+                    <!-- Overall Rating Summary Card -->
+                    <div aria-label="Overall Rating Summary">
+                        <div class="rating-summary-card text-center">
+                            <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                                <div>
+                                    <span id="avgRatingValue" class="avg-rating-number">0.0</span>
+                                    <span class="text-muted small">/ 5.0</span>
+                                </div>
+                                <div class="text-sm-start">
+                                    <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
+                                    <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
+                                        <!-- Stars rendered dynamically by js/reviews.js -->
+                                    </div>
+                                    <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
+                                        0 Reviews
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -105,27 +129,6 @@
         <!-- Reviews Content Section -->
         <section class="page-section-espresso" aria-label="Customer Reviews and Submission">
             <div class="container">
-
-                <!-- Overall Rating Summary Card -->
-                <div class="mb-5" aria-label="Overall Rating Summary">
-                    <div class="rating-summary-card mx-auto text-center">
-                        <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
-                            <div>
-                                <span id="avgRatingValue" class="avg-rating-number">0.0</span>
-                                <span class="text-muted small">/ 5.0</span>
-                            </div>
-                            <div class="text-sm-start">
-                                <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
-                                <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
-                                    <!-- Stars rendered dynamically by js/reviews.js -->
-                                </div>
-                                <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
-                                    0 Reviews
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Submit Your Review Form (above the testimonials) -->
                 <div class="mb-5" aria-label="Submit Your Review">
