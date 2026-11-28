@@ -51,7 +51,6 @@
             <li class="nav-item">
               <a class="nav-link" href="../index.html">Home</a>
             </li>
-<<<<<<< Updated upstream
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="menu.html">Menu</a>
             </li>
@@ -60,11 +59,6 @@
             </li>
             <li class="nav-item">
               <a class="nav-link" href="reviews.html">Reviews</a>
-=======
-
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="menu.html">Menu</a>
->>>>>>> Stashed changes
             </li>
             <li class="nav-item">
               <a class="nav-link" href="about.html">About</a>
@@ -86,7 +80,7 @@
   </header>
 
   <!-- Shared Hero: The Desi Darbar -->
-  <section class="bistro-hero">
+  <section class="bistro-hero bistro-hero-common">
     <div class="container position-relative">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <nav class="bistro-breadcrumb mb-0" aria-label="Breadcrumb">
@@ -112,10 +106,10 @@
       </h1>
 
       <p class="bistro-hero-subtitle mb-4">
-        Discover aromatic rice dishes, rich traditional curries, and freshly prepared favourites inspired by authentic flavours.
+        Fragrant saffron biryanis, sizzling iron-wok karahis, rich curries, clay-oven breads, sides, and sizzling Chinese favourites cooked fresh to order.
       </p>
 
-      <div class="d-flex flex-wrap gap-3">
+      <div class="d-flex flex-wrap gap-3 bistro-hero-nav">
         <a href="desi-cuisine.html#biryani" class="btn btn-bistro-outline">
           <i class="bi bi-stars me-2" aria-hidden="true"></i>Biryani Bazaar
         </a>
@@ -131,70 +125,107 @@
         <a href="sides-addons.html" class="btn btn-bistro-outline">
           <i class="bi bi-basket2 me-2" aria-hidden="true"></i>Side Add-ons
         </a>
+        <a href="chinese.html" class="btn btn-bistro-outline">
+          <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Chinese
+        </a>
       </div>
     </div>
   </section>
 
   <!-- Main Dish Grid -->
-  <main class="m3-catalog-section pt-5">
-    <div class="container">
-
-      <!-- Search Controls -->
-      <div class="desi-controls-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
-        <div class="search-wrap flex-grow-1">
-          <label for="menuSearch" class="visually-hidden">Search Rice and Curry dishes</label>
-          <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
-          <input
-            type="search"
-            id="menuSearch"
-            class="form-control desi-search-box"
-            placeholder="Search dishes..."
-            autocomplete="off"
-            aria-label="Search menu">
-        </div>
-        <div class="small text-offwhite-muted text-nowrap">
-          Showing <strong id="menuCount" class="text-gold">0</strong> dishes
+  <main id="main-content">
+    <!-- Common Cross-Category Search Controls -->
+    <section class="pt-5 pb-2" aria-label="Search All Dishes">
+      <div class="container">
+        <div class="desi-controls-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+          <div class="search-wrap flex-grow-1">
+            <label for="menuSearch" class="visually-hidden">Search dishes across all categories</label>
+            <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="menuSearch"
+              class="form-control desi-search-box"
+              placeholder="Search any dish across all categories..."
+              autocomplete="off"
+              aria-label="Search menu"
+              data-global-search-input
+            >
+          </div>
+          <div class="small text-offwhite-muted text-nowrap">
+            Showing <strong id="menuCount" class="text-gold" data-global-search-count>0</strong> dishes
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Food Cards -->
-      <section aria-label="Rice and Curry Menu">
+    <!-- Global Search Empty State ("No dishes found") -->
+    <section id="global-no-dishes-message" class="py-4 d-none" aria-live="polite">
+      <div class="container">
+        <div class="desi-no-results">
+          <i class="bi bi-search text-gold fs-2 d-block mb-2" aria-hidden="true"></i>
+          <h2 class="h4 mb-2">No dishes found</h2>
+          <p class="text-offwhite-muted mb-3">
+            No dish matched your current search across any category. Try another dish name or reset your search.
+          </p>
+          <button type="button" id="global-reset-search-btn" class="btn btn-bistro-primary btn-sm">
+            Show All Dishes
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Category Search Results -->
+    <section id="global-search-results" class="section-padding py-4 pb-5 global-search-section d-none" aria-labelledby="global-search-heading">
+      <div class="container">
         <div class="mb-4">
-          <span class="section-eyebrow">Traditional Flavours &amp; Rich Curries</span>
-          <h2 class="section-heading">Rice &amp; Curry</h2>
+          <span class="section-eyebrow">All Categories</span>
+          <h2 id="global-search-heading" class="section-heading">Search Results</h2>
           <div class="section-divider"></div>
         </div>
-        <div id="menuGrid" class="row g-4"></div>
-      </section>
+        <div class="row g-4" id="global-search-grid"></div>
+      </div>
+    </section>
 
-      <!-- Cross-Category Pairing Callout -->
-      <section class="m3-explore-strip" aria-label="Complete Your Meal">
-
-        <div class="row align-items-center g-3">
-
-          <div class="col-lg-8">
-            <h2 class="h4 mb-1">
-              Complete Your Flavour Lounge Feast
-            </h2>
-
-            <p class="text-muted small mb-0">
-              Pair your favourite rice and curries with freshly baked tandoori breads, refreshing raitas, and delicious sides.
-            </p>
+    <div class="m3-catalog-section pt-4 m3-page-content">
+      <div class="container">
+        <!-- Food Cards -->
+        <section aria-label="Rice and Curry Menu">
+          <div class="mb-4">
+            <span class="section-eyebrow">Traditional Flavours &amp; Rich Curries</span>
+            <h2 class="section-heading">Rice &amp; Curry</h2>
+            <div class="section-divider"></div>
           </div>
+          <div id="menuGrid" class="row g-4"></div>
+        </section>
 
-          <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-            <a href="tandoor-breads.html" class="btn btn-flavour-primary">
-              Tandoor Breads
-            </a>
+        <!-- Cross-Category Pairing Callout -->
+        <section class="m3-explore-strip" aria-label="Complete Your Meal">
 
-            <a href="sides-addons.html" class="btn btn-flavour-outline">
-              Sides &amp; Add-ons
-            </a>
+          <div class="row align-items-center g-3">
+
+            <div class="col-lg-8">
+              <h2 class="h4 mb-1">
+                Complete Your Flavour Lounge Feast
+              </h2>
+
+              <p class="text-muted small mb-0">
+                Pair your favourite rice and curries with freshly baked tandoori breads, refreshing raitas, and delicious sides.
+              </p>
+            </div>
+
+            <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+              <a href="tandoor-breads.html" class="btn btn-flavour-primary">
+                Tandoor Breads
+              </a>
+
+              <a href="sides-addons.html" class="btn btn-flavour-outline">
+                Sides &amp; Add-ons
+              </a>
+            </div>
+
           </div>
-
-        </div>
-      </section>
-
+        </section>
+      </div>
     </div>
   </main>
 
@@ -292,8 +323,9 @@
   <!-- Bootstrap JavaScript -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-  <!-- Shared Cart Helper & Member 3 Logic -->
+  <!-- Shared Cart Helper, Cross-Category Search & Member 3 Logic -->
   <script src="../js/cart.js"></script>
+  <script src="../js/menu-search.js"></script>
   <script src="../js/member3.js"></script>
 
 </body>

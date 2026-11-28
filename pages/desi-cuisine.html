@@ -78,8 +78,8 @@
   </header>
 
   <main id="main-content">
-    <!-- 2. Hero: The Desi Darbar -->
-    <section class="bistro-hero">
+    <!-- 2. Shared Hero: The Desi Darbar -->
+    <section class="bistro-hero bistro-hero-common">
       <div class="container position-relative">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <nav class="bistro-breadcrumb mb-0" aria-label="Breadcrumb">
@@ -105,11 +105,10 @@
         </h1>
 
         <p class="bistro-hero-subtitle mb-4">
-          Fragrant saffron-steamed biryanis and sizzling iron-wok karahis cooked fresh to order
-          with whole ground Pakistani spices.
+          Fragrant saffron biryanis, sizzling iron-wok karahis, rich curries, clay-oven breads, sides, and sizzling Chinese favourites cooked fresh to order.
         </p>
 
-        <div class="d-flex flex-wrap gap-3">
+        <div class="d-flex flex-wrap gap-3 bistro-hero-nav">
           <a href="#biryani" class="btn btn-bistro-primary">
             <i class="bi bi-stars me-2" aria-hidden="true"></i>Biryani Bazaar
           </a>
@@ -125,45 +124,61 @@
           <a href="sides-addons.html" class="btn btn-bistro-outline">
             <i class="bi bi-basket2 me-2" aria-hidden="true"></i>Side Add-ons
           </a>
+          <a href="chinese.html" class="btn btn-bistro-outline">
+            <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Chinese
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Search Controls -->
-    <section class="pt-5 pb-2" aria-label="Search Desi Dishes">
+    <!-- Common Cross-Category Search Controls -->
+    <section class="pt-5 pb-2" aria-label="Search All Dishes">
       <div class="container">
         <div class="desi-controls-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
           <div class="search-wrap flex-grow-1">
-            <label for="dish-search-input" class="visually-hidden">Search biryani or karahi dishes</label>
+            <label for="dish-search-input" class="visually-hidden">Search dishes across all categories</label>
             <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
             <input
               type="search"
               id="dish-search-input"
               class="form-control desi-search-box"
-              placeholder="Search dishes..."
+              placeholder="Search any dish across all categories..."
               autocomplete="off"
+              data-global-search-input
             >
           </div>
           <div class="small text-offwhite-muted text-nowrap">
-            Showing <strong id="desi-visible-count" class="text-gold">0</strong> dishes
+            Showing <strong id="desi-visible-count" class="text-gold" data-global-search-count>0</strong> dishes
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Empty Search State ("No dishes found") -->
-    <section id="no-dishes-message" class="py-4 d-none" aria-live="polite">
+    <!-- Global Search Empty State ("No dishes found") -->
+    <section id="global-no-dishes-message" class="py-4 d-none" aria-live="polite">
       <div class="container">
         <div class="desi-no-results">
           <i class="bi bi-search text-gold fs-2 d-block mb-2" aria-hidden="true"></i>
           <h2 class="h4 mb-2">No dishes found</h2>
           <p class="text-offwhite-muted mb-3">
-            No biryani or karahi matched your current search. Try another dish name or reset your filters.
+            No dish matched your current search across any category. Try another dish name or reset your search.
           </p>
-          <button type="button" id="reset-filters-btn" class="btn btn-bistro-primary btn-sm">
+          <button type="button" id="global-reset-search-btn" class="btn btn-bistro-primary btn-sm">
             Show All Dishes
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Cross-Category Search Results -->
+    <section id="global-search-results" class="section-padding py-4 pb-5 global-search-section d-none" aria-labelledby="global-search-heading">
+      <div class="container">
+        <div class="mb-4">
+          <span class="section-eyebrow">All Categories</span>
+          <h2 id="global-search-heading" class="section-heading">Search Results</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" id="global-search-grid"></div>
       </div>
     </section>
 
@@ -399,15 +414,15 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body py-4">
-          <p class="mb-0 fs-5">You can't eat karahi with a spoon. Order naan?</p>
+          <p class="mb-0 fs-5">Order naan along with your karahi!</p>
         </div>
         <div class="modal-footer">
           <button type="button" id="naan-no-btn" class="btn btn-bistro-secondary" data-bs-dismiss="modal">
             No I'm good
           </button>
-          <button type="button" id="naan-yes-btn" class="btn btn-bistro-primary">
+          <a href="tandoor-breads.html" id="naan-yes-btn" class="btn btn-bistro-primary">
             Yeah sure
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -483,8 +498,9 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <!-- Shared Cart Helper -->
+  <!-- Shared Cart Helper & Cross-Category Search -->
   <script src="../js/cart.js"></script>
+  <script src="../js/menu-search.js"></script>
   <!-- Desi Dastarkhwan Page Script -->
   <script src="../js/desi.js"></script>
 </body>

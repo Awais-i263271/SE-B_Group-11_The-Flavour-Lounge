@@ -78,77 +78,107 @@
   </header>
 
   <main id="main-content">
-    <!-- Chinese Hero Banner -->
-    <section class="bistro-hero">
+    <!-- Shared Hero: The Desi Darbar -->
+    <section class="bistro-hero bistro-hero-common">
       <div class="container position-relative">
-        <nav class="bistro-breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a>
-          <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
-          <a href="menu.html">Menu</a>
-          <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
-          <span class="text-offwhite">Chinese Cuisine</span>
-        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <nav class="bistro-breadcrumb mb-0" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
+            <a href="menu.html">Menu</a>
+            <span class="text-offwhite-muted mx-2" aria-hidden="true">/</span>
+            <span class="text-offwhite">The Desi Darbar</span>
+          </nav>
+
+          <a href="desi-cuisine.html" class="btn btn-bistro-outline btn-sm">
+            <i class="bi bi-fire me-2" aria-hidden="true"></i>Switch to Desi
+          </a>
+        </div>
 
         <span class="bistro-eyebrow">
-          <i class="bi bi-bowl-hot" aria-hidden="true"></i>
-          Sizzling Wok &amp; Noodle Bar
+          <i class="bi bi-fire" aria-hidden="true"></i>
+          Pakistani Royal Feast
         </span>
 
         <h1 class="bistro-hero-title">
-          Sizzling <span>Chinese Cuisine</span>
+          The <span>Desi Darbar</span>
         </h1>
 
         <p class="bistro-hero-subtitle mb-4">
-          Crisp starters, bold Indo-Chinese wok mains, hand-tossed noodles, aromatic fried rice,
-          and signature house sauces prepared fresh over blazing flame.
+          Fragrant saffron biryanis, sizzling iron-wok karahis, rich curries, clay-oven breads, sides, and sizzling Chinese favourites cooked fresh to order.
         </p>
 
-        <div class="d-flex flex-wrap gap-3">
-          <a href="#chinese-menu" class="btn btn-bistro-primary">
-            <i class="bi bi-journal-text me-2" aria-hidden="true"></i>Order Now
+        <div class="d-flex flex-wrap gap-3 bistro-hero-nav">
+          <a href="desi-cuisine.html#biryani" class="btn btn-bistro-outline">
+            <i class="bi bi-stars me-2" aria-hidden="true"></i>Biryani Bazaar
           </a>
-          <a href="desi-cuisine.html" class="btn btn-bistro-outline">
-            <i class="bi bi-fire me-2" aria-hidden="true"></i>Switch to Desi
+          <a href="desi-cuisine.html#karahi" class="btn btn-bistro-outline">
+            <i class="bi bi-fire me-2" aria-hidden="true"></i>Karahi Kingdom
+          </a>
+          <a href="rice-curry.html" class="btn btn-bistro-outline">
+            <i class="bi bi-cup-hot me-2" aria-hidden="true"></i>Rice and Curry
+          </a>
+          <a href="tandoor-breads.html" class="btn btn-bistro-outline">
+            <i class="bi bi-disc me-2" aria-hidden="true"></i>Tandoor
+          </a>
+          <a href="sides-addons.html" class="btn btn-bistro-outline">
+            <i class="bi bi-basket2 me-2" aria-hidden="true"></i>Side Add-ons
+          </a>
+          <a href="chinese.html" class="btn btn-bistro-primary" aria-current="page">
+            <i class="bi bi-bowl-hot me-2" aria-hidden="true"></i>Chinese
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Search Controls -->
-    <section id="chinese-menu" class="pt-5 pb-2" aria-label="Search Chinese Cuisine">
+    <!-- Common Cross-Category Search Controls -->
+    <section id="chinese-menu" class="pt-5 pb-2" aria-label="Search All Dishes">
       <div class="container">
         <div class="desi-controls-bar d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
           <div class="search-wrap flex-grow-1">
-            <label for="chinese-search-input" class="visually-hidden">Search Chinese dishes</label>
+            <label for="chinese-search-input" class="visually-hidden">Search dishes across all categories</label>
             <i class="bi bi-search search-wrap-icon" aria-hidden="true"></i>
             <input
               type="search"
               id="chinese-search-input"
               class="form-control desi-search-box"
-              placeholder="Search dishes..."
+              placeholder="Search any dish across all categories..."
               autocomplete="off"
+              data-global-search-input
             >
           </div>
           <div class="small text-offwhite-muted text-nowrap">
-            Showing <strong id="chinese-visible-count" class="text-gold">33</strong> dishes
+            Showing <strong id="chinese-visible-count" class="text-gold" data-global-search-count>33</strong> dishes
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Empty Search State ("No dishes found") -->
-    <section id="no-dishes-message" class="py-4 d-none" aria-live="polite">
+    <!-- Global Search Empty State ("No dishes found") -->
+    <section id="global-no-dishes-message" class="py-4 d-none" aria-live="polite">
       <div class="container">
         <div class="desi-no-results">
           <i class="bi bi-search text-gold fs-2 d-block mb-2" aria-hidden="true"></i>
           <h2 class="h4 mb-2">No dishes found</h2>
           <p class="text-offwhite-muted mb-3">
-            No Chinese dish matched your current search. Try another dish name or reset your search.
+            No dish matched your current search across any category. Try another dish name or reset your search.
           </p>
-          <button type="button" id="reset-filters-btn" class="btn btn-bistro-primary btn-sm">
+          <button type="button" id="global-reset-search-btn" class="btn btn-bistro-primary btn-sm">
             Show All Dishes
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Cross-Category Search Results -->
+    <section id="global-search-results" class="section-padding py-4 pb-5 global-search-section d-none" aria-labelledby="global-search-heading">
+      <div class="container">
+        <div class="mb-4">
+          <span class="section-eyebrow">All Categories</span>
+          <h2 id="global-search-heading" class="section-heading">Search Results</h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="row g-4" id="global-search-grid"></div>
       </div>
     </section>
 
@@ -1009,10 +1039,10 @@
         <div class="modal-body py-4 text-center">
           <p class="mb-4 fs-5">Should we send you chopsticks or Fork? Choose carefully.</p>
           <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-            <button type="button" id="utensil-fork-btn" class="btn btn-bistro-secondary">
+            <button type="button" id="utensil-fork-btn" class="btn btn-bistro-secondary" data-bs-dismiss="modal">
               Fork (safe choice)
             </button>
-            <button type="button" id="utensil-chopsticks-btn" class="btn btn-bistro-primary">
+            <button type="button" id="utensil-chopsticks-btn" class="btn btn-bistro-primary" data-bs-dismiss="modal">
               Chopsticks (im a pro)
             </button>
           </div>
@@ -1094,8 +1124,9 @@
 
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <!-- Shared Cart Helper -->
+  <!-- Shared Cart Helper & Cross-Category Search -->
   <script src="../js/cart.js"></script>
+  <script src="../js/menu-search.js"></script>
   <!-- Chinese Cuisine Page Script -->
   <script src="../js/chinese.js"></script>
 </body>

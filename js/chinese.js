@@ -116,6 +116,13 @@ function showChineseCartToast(dishName) {
 function openNoodleUtensilModal(dishName) {
   lastOrderedNoodleName = dishName || 'your noodles';
 
+  if (!noodleUtensilModalInstance && window.bootstrap && window.bootstrap.Modal) {
+    const utensilModalEl = document.getElementById('noodleUtensilModal');
+    if (utensilModalEl) {
+      noodleUtensilModalInstance = window.bootstrap.Modal.getOrCreateInstance(utensilModalEl);
+    }
+  }
+
   if (noodleUtensilModalInstance) {
     noodleUtensilModalInstance.show();
   }
@@ -207,9 +214,9 @@ function initChinesePage() {
   }
 
   // Initialize visible dish count and search filtering
-  filterChineseDishesBySearch(searchInput ? searchInput.value : '');
+  filterChineseDishesBySearch(searchInput && !window.FlavourGlobalSearchActive ? searchInput.value : '');
 
-  if (searchInput) {
+  if (searchInput && !window.FlavourGlobalSearchActive) {
     searchInput.addEventListener('input', function () {
       filterChineseDishesBySearch(this.value);
     });
@@ -226,6 +233,8 @@ function initChinesePage() {
     });
   }
 }
+
+window.openNoodleUtensilModal = openNoodleUtensilModal;
 
 // Run setup when the DOM is fully loaded
 document.addEventListener('DOMContentLoaded', initChinesePage);

@@ -455,7 +455,7 @@
 
     updateView('All');
 
-    if (searchInput) {
+    if (searchInput && !window.FlavourGlobalSearchActive) {
       searchInput.addEventListener('input', function () {
         currentSearch = this.value;
 

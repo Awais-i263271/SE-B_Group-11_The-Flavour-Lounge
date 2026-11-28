@@ -754,7 +754,7 @@ function initPlateCustomizer() {
   }
 
   if (window.bootstrap && window.bootstrap.Modal) {
-    customizerModalInstance = new window.bootstrap.Modal(modalEl);
+    customizerModalInstance = window.bootstrap.Modal.getOrCreateInstance(modalEl);
   }
 
   bindCustomizerRadioGroup(modalEl, 'customizerSpice', 'spice', false);
@@ -874,6 +874,13 @@ function showNaanSuggestionModal() {
     return;
   }
 
+  if (!naanModalInstance && window.bootstrap && window.bootstrap.Modal) {
+    const modalElement = document.getElementById('naanSuggestionModal');
+    if (modalElement) {
+      naanModalInstance = window.bootstrap.Modal.getOrCreateInstance(modalElement);
+    }
+  }
+
   if (naanModalInstance) {
     naanModalInstance.show();
   }
@@ -899,13 +906,26 @@ function scheduleNaanPopup() {
     return;
   }
 
-  // Cancel any previous pending 3-second timer before starting a fresh one
+  // Cancel any previous pending timer before showing immediately
   cancelNaanPopupTimer();
 
-  naanPopupTimer = setTimeout(function () {
-    naanPopupTimer = null;
-    showNaanSuggestionModal();
-  }, 3000);
+  const customizerEl = document.getElementById('plateCustomizerModal');
+  if (customizerEl && customizerEl.classList.contains('show')) {
+    let shown = false;
+    const triggerShow = function () {
+      if (shown) {
+        return;
+      }
+      shown = true;
+      cancelNaanPopupTimer();
+      showNaanSuggestionModal();
+    };
+    customizerEl.addEventListener('hidden.bs.modal', triggerShow, { once: true });
+    naanPopupTimer = setTimeout(triggerShow, 350);
+    return;
+  }
+
+  showNaanSuggestionModal();
 }
 
 /**
@@ -946,12 +966,13 @@ function initSmartNaanPopup() {
   const noButton = document.getElementById('naan-no-btn');
 
   if (modalElement && window.bootstrap && window.bootstrap.Modal) {
-    naanModalInstance = new window.bootstrap.Modal(modalElement);
+    naanModalInstance = window.bootstrap.Modal.getOrCreateInstance(modalElement);
   }
 
   // "Yeah sure" closes the modal and goes to tandoor-breads.html
   if (yesButton) {
-    yesButton.addEventListener('click', function () {
+    yesButton.addEventListener('click', function (event) {
+      event.preventDefault();
       cancelNaanPopupTimer();
       if (naanModalInstance) {
         naanModalInstance.hide();
@@ -1015,7 +1036,7 @@ function scrollToSectionWithOffset(hashValue) {
     return;
   }
 
-  const navbar = document.querySelector('.navbar-bistro');
+  const navbar = document.querySelector('.navbar-flavour, .navbar-bistro');
   const navbarHeight = navbar ? navbar.offsetHeight : 0;
   const extraOffset = 16;
 
@@ -1074,8 +1095,8 @@ function initDesiPage() {
     });
   }
 
-  // Live search input
-  if (searchInput) {
+  // Live search input (handled globally by menu-search.js when loaded)
+  if (searchInput && !window.FlavourGlobalSearchActive) {
     searchInput.addEventListener('input', function () {
       currentSearchText = this.value;
       renderDesiMenu();
