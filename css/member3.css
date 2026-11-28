@@ -71,10 +71,10 @@ h1, h2, h3, h4, h5, h6,
 /* Navbar & Footer Theme Consistency (#181512) */
 .navbar-flavour {
   background-color: var(--color-espresso);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.16);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.18);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
-  padding-top: 0.9rem;
-  padding-bottom: 0.9rem;
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
 }
 
 .navbar-flavour .navbar-brand {
@@ -164,12 +164,13 @@ h1, h2, h3, h4, h5, h6,
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background-color: var(--color-orange);
-  border: 1px solid var(--color-orange);
+  background-color: rgba(250, 243, 224, 0.06);
+  border: 1px solid rgba(250, 243, 224, 0.22);
   border-radius: 50rem;
   padding: 0.45rem 1.05rem !important;
   color: var(--color-offwhite) !important;
   font-weight: 600 !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .nav-cart-link:hover,
@@ -177,7 +178,6 @@ h1, h2, h3, h4, h5, h6,
   background-color: var(--color-orange);
   border-color: var(--color-orange);
   color: var(--color-offwhite) !important;
-  filter: brightness(1.08);
 }
 
 .nav-cart-link.active::after {
@@ -185,8 +185,8 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .cart-badge {
-  background-color: var(--color-espresso);
-  color: var(--color-gold);
+  background-color: var(--color-orange);
+  color: var(--color-offwhite);
   font-size: 0.75rem;
   font-weight: 700;
   min-width: 1.4rem;
@@ -196,6 +196,13 @@ h1, h2, h3, h4, h5, h6,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-cart-link:hover .cart-badge,
+.nav-cart-link:focus-visible .cart-badge {
+  background-color: var(--color-espresso);
+  color: var(--color-gold);
 }
 
 .footer-flavour {

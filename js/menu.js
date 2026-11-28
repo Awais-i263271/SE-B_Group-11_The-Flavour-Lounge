@@ -360,7 +360,7 @@ function scrollToMenuSection(hashValue) {
     return;
   }
 
-  const navbar = document.querySelector('.navbar-bistro');
+  const navbar = document.querySelector('.navbar-flavour, .navbar-bistro');
   const navbarHeight = navbar ? navbar.offsetHeight : 0;
   const sectionTop = targetSection.getBoundingClientRect().top + window.scrollY;
   const scrollTarget = Math.max(0, sectionTop - navbarHeight - 16);
