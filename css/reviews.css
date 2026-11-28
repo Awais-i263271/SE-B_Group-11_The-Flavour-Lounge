@@ -57,6 +57,17 @@
     border-color: var(--color-danger);
 }
 
+.review-input option {
+    background-color: var(--color-espresso);
+    color: var(--color-offwhite);
+}
+
+.review-input optgroup {
+    background-color: var(--color-charcoal);
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
 /* -- Interactive Star Rating Buttons ------------------------------------- */
 .star-rating-input {
     display: inline-flex;
