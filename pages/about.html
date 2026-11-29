@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn the story, culinary philosophy, and passionate team behind The Flavour Lounge â€” your doorstep destination for handcrafted food.">
+  <meta name="description" content="Learn the story, culinary philosophy, and passionate team behind The Flavour Lounge &mdash; your doorstep destination for handcrafted food.">
   <title>About Us | The Flavour Lounge</title>
 
   <!-- Google Fonts: Playfair Display & Poppins -->
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* â”€â”€ About Page Local Styles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* -- About Page Local Styles ------------------------------------------- */
 
     /* Hero / Intro */
     .about-hero {
@@ -128,7 +128,7 @@
       margin-top: 0.3rem;
     }
 
-    /* â”€â”€ Philosophy Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* -- Philosophy Cards -------------------------------------------------- */
     .philosophy-section {
       background-color: var(--color-espresso);
       padding: 4.5rem 0;
@@ -182,7 +182,7 @@
       margin-bottom: 0;
     }
 
-    /* â”€â”€ Chef Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* -- Chef Cards -------------------------------------------------------- */
     .chefs-section {
       background-color: var(--color-charcoal);
       padding: 4.5rem 0;
@@ -318,7 +318,7 @@
       color: rgba(245, 158, 11, 0.3);
     }
 
-    /* â”€â”€ CTA Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+    /* -- CTA Banner -------------------------------------------------------- */
     .about-cta {
       background-color: var(--color-espresso);
       border-top: 1px solid var(--color-border-subtle);
@@ -342,13 +342,16 @@
 </head>
 <body>
 
-  <!-- â”€â”€ Navbar (Espresso #181512) â€” About active â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <!-- Navbar (Espresso #181512) - About active -->
   <header>
     <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -398,9 +401,9 @@
 
   <main>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-         SECTION 1 Â· Our Story Hero / Intro
-         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ====================================================================
+         SECTION 1 &middot; Our Story Hero / Intro
+         ==================================================================== -->
     <section class="about-hero" aria-labelledby="story-heading">
       <div class="container position-relative">
         <div class="row align-items-center g-5">
@@ -409,11 +412,11 @@
           <div class="col-lg-6">
             <span class="about-founded-pill">
               <i class="bi bi-award-fill" aria-hidden="true"></i>
-              Est. 2019 Â· F-10 Markaz, Islamabad
+              Est. 2019 &middot; F-10 Markaz, Islamabad
             </span>
 
             <h1 class="hero-title" id="story-heading">
-              Our Story â€”<br>
+              Our Story &mdash;<br>
               <span>Born From Passion,</span><br>
               Plated With Purpose
             </h1>
@@ -427,8 +430,8 @@
             <p style="color: var(--color-offwhite-muted); font-size: 1.0rem; max-width: 32rem;">
               Whether it's our saffron-infused Dum Biryani, slow-simmered Karahis, or piping-hot
               Tandoori Breads, every meal is prepared fresh to order, using only the finest local
-              ingredients. No shortcuts, no reheated trays â€” just honest, passionate Pakistani
-              flavors crafted specially for your table.
+              ingredients. No shortcuts, no reheated trays &mdash; just honest, passionate Pakistani
+              flavours crafted especially for your table.
             </p>
 
             <!-- Stats row -->
@@ -446,7 +449,7 @@
                 <span class="about-stat-label">Happy Orders</span>
               </div>
               <div class="about-stat">
-                <span class="about-stat-value">4.9â˜…</span>
+                <span class="about-stat-value">4.9&#9733;</span>
                 <span class="about-stat-label">Avg Rating</span>
               </div>
             </div>
@@ -468,9 +471,9 @@
       </div>
     </section>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-         SECTION 2 Â· Culinary Philosophy & Quality â€” 3-Card Grid
-         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ====================================================================
+         SECTION 2 &middot; Culinary Philosophy & Quality &mdash; 3-Card Grid
+         ==================================================================== -->
     <section class="philosophy-section" aria-labelledby="philosophy-heading">
       <div class="container">
 
@@ -479,7 +482,7 @@
           <h2 class="section-heading" id="philosophy-heading">Culinary Philosophy &amp; Quality</h2>
           <div class="section-divider"></div>
           <p class="text-muted mx-auto" style="max-width: 38rem;">
-            Every decision â€” from sourcing ingredients to sealing a delivery box â€”
+            Every decision &mdash; from sourcing ingredients to sealing a delivery box &mdash;
             is guided by three unbreakable commitments.
           </p>
         </div>
@@ -490,18 +493,21 @@
           <div class="col-md-4">
             <article class="philosophy-card">
               <div class="philosophy-icon">
-                <i class="bi bi-leaf" aria-hidden="true"></i>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff6b00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
               </div>
               <h3>Farm-Fresh Ingredients</h3>
               <p>
                 We source vegetables, spices, and proteins daily from trusted local
-                suppliers. No frozen shortcuts â€” only seasonal produce that arrives
+                suppliers. No frozen shortcuts &mdash; only seasonal produce that arrives
                 fresh each morning and finds its way into your meal by afternoon.
               </p>
               <div class="mt-3 pt-3" style="border-top: 1px solid var(--color-border-subtle);">
                 <span style="color: var(--color-gold); font-size: 0.82rem; font-weight: 600;">
                   <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
-                  Local Â· Seasonal Â· Zero Preservatives
+                  Local &middot; Seasonal &middot; Zero Preservatives
                 </span>
               </div>
             </article>
@@ -523,7 +529,7 @@
               <div class="mt-3 pt-3" style="border-top: 1px solid var(--color-border-subtle);">
                 <span style="color: var(--color-gold); font-size: 0.82rem; font-weight: 600;">
                   <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
-                  Handcrafted Â· Slow-Simmered Â· Wood-Fired
+                  Handcrafted &middot; Slow-Simmered &middot; Wood-Fired
                 </span>
               </div>
             </article>
@@ -539,13 +545,13 @@
               <p>
                 We pack every order in heat-sealed, eco-friendly containers that
                 lock in steam and aroma. Our 30-minute average delivery window means
-                your food arrives piping hot and restaurant-quality â€” every single
+                your food arrives piping hot and restaurant-quality &mdash; every single
                 time.
               </p>
               <div class="mt-3 pt-3" style="border-top: 1px solid var(--color-border-subtle);">
                 <span style="color: var(--color-gold); font-size: 0.82rem; font-weight: 600;">
                   <i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>
-                  Eco-Packed Â· 30-Min Avg Â· Piping Hot
+                  Eco-Packed &middot; 30-Min Avg &middot; Piping Hot
                 </span>
               </div>
             </article>
@@ -555,9 +561,9 @@
       </div>
     </section>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-         SECTION 3 Â· Meet Our Chefs â€” 3 Chef Cards
-         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ====================================================================
+         SECTION 3 &middot; Meet Our Chefs &mdash; 3 Chef Cards
+         ==================================================================== -->
     <section class="chefs-section" aria-labelledby="chefs-heading">
       <div class="container">
 
@@ -566,7 +572,7 @@
           <h2 class="section-heading" id="chefs-heading">Meet Our Chefs</h2>
           <div class="section-divider"></div>
           <p class="text-muted mx-auto" style="max-width: 38rem;">
-            Three culinary talents, one shared obsession â€” making every delivery
+            Three culinary talents, one shared obsession &mdash; making every delivery
             taste like it came straight from a loved one's kitchen.
           </p>
         </div>
@@ -579,7 +585,7 @@
               <div class="chef-img-wrap">
                 <img
                   src="../images/chef-aryan.jpg"
-                  alt="Chef Aryan Malik â€” Head Chef & Co-Founder"
+                  alt="Chef Aryan Malik &mdash; Head Chef &amp; Co-Founder"
                   class="chef-img"
                   onerror="this.style.display='none'; this.closest('.chef-img-wrap').innerHTML='<div class=\'chef-placeholder\'><i class=\'bi bi-person-circle\'></i></div><span class=\'chef-role-badge\'>Head Chef &amp; Co-Founder</span>'"
                 >
@@ -613,7 +619,7 @@
               <div class="chef-img-wrap">
                 <img
                   src="../images/chef-sana.jpg"
-                  alt="Chef Sana Raza â€” Pastry & Desserts Chef"
+                  alt="Chef Sana Raza &mdash; Pastry &amp; Desserts Chef"
                   class="chef-img"
                   onerror="this.style.display='none'; this.closest('.chef-img-wrap').innerHTML='<div class=\'chef-placeholder\'><i class=\'bi bi-person-circle\'></i></div><span class=\'chef-role-badge\'>Pastry &amp; Desserts Chef</span>'"
                 >
@@ -647,7 +653,7 @@
               <div class="chef-img-wrap">
                 <img
                   src="../images/chef-omar.jpg"
-                  alt="Chef Omar Farooq â€” Grill & BBQ Specialist"
+                  alt="Chef Omar Farooq &mdash; Grill &amp; BBQ Specialist"
                   class="chef-img"
                   onerror="this.style.display='none'; this.closest('.chef-img-wrap').innerHTML='<div class=\'chef-placeholder\'><i class=\'bi bi-person-circle\'></i></div><span class=\'chef-role-badge\'>Grill &amp; BBQ Specialist</span>'"
                 >
@@ -680,9 +686,9 @@
       </div>
     </section>
 
-    <!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-         SECTION 4 Â· Visit or Order Now â€” CTA Banner
-         â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+    <!-- ====================================================================
+         SECTION 4 &middot; Visit or Order Now &mdash; CTA Banner
+         ==================================================================== -->
     <section class="about-cta" aria-labelledby="cta-heading">
       <div class="container position-relative">
         <div class="row align-items-center g-4">
@@ -695,7 +701,7 @@
             <p class="text-muted mb-0" style="max-width: 36rem;">
               Browse our full menu and add your favourites straight to the cart,
               or reach out for bulk orders, event catering, and collaborations.
-              We deliver across the city â€” 7 days a week, until 11 PM.
+              We deliver across the city &mdash; 7 days a week, until 11 PM.
             </p>
 
             <!-- Mini info row -->
@@ -706,7 +712,7 @@
               </span>
               <span style="color: var(--color-offwhite-muted); font-size: 0.88rem;">
                 <i class="bi bi-clock text-gold me-1" aria-hidden="true"></i>
-                Mon â€“ Thu: 12:00 PM â€“ 10:30 PM | Fri â€“ Sat: 12:00 PM â€“ 11:30 PM | Sun: 1:00 PM â€“ 10:00 PM
+                Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM | Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM | Sun: 1:00 PM &ndash; 10:00 PM
               </span>
               <span style="color: var(--color-offwhite-muted); font-size: 0.88rem;">
                 <i class="bi bi-telephone text-gold me-1" aria-hidden="true"></i>
@@ -730,7 +736,7 @@
 
   </main>
 
-  <!-- â”€â”€ Footer (Espresso #181512) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+  <!-- Footer (Espresso #181512) -->
   <footer class="footer-flavour">
     <div class="container">
       <div class="row g-4">
@@ -759,9 +765,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
-            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
-            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
+            <li>Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM</li>
+            <li>Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM</li>
+            <li>Sunday: 1:00 PM &ndash; 10:00 PM</li>
           </ul>
         </div>
 
@@ -793,8 +799,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 

@@ -1,17 +1,17 @@
 /* ==========================================================================
-   The Flavour Lounge - Shopping Cart Page Styles
-   Reuses shared CSS variables from css/style.css (no hard-coded colours)
+   The Flavour Lounge - Shopping Cart Page Styles (Modern Dark Bistro Theme)
+   Reuses shared CSS variables from css/style.css
    ========================================================================== */
 
 .cart-subtitle { max-width: 38rem; }
 
-/* ── Cart Item Row Card ──────────────────────────────────────────────────── */
+/* -- Cart Item Row Card -------------------------------------------------- */
 .cart-item-row {
-    background-color: var(--color-white);
-    color: var(--color-text);
-    border: 1px solid color-mix(in srgb, var(--color-maroon) 12%, transparent);
+    background-color: var(--color-charcoal);
+    color: var(--color-offwhite);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: 1.1rem 1.25rem;
+    padding: 1.15rem 1.35rem;
     box-shadow: var(--shadow-soft);
     transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
@@ -26,15 +26,14 @@
     height: 64px;
     object-fit: cover;
     border-radius: var(--radius-md);
-    background-color: var(--color-cream-dark);
-    border: 1px solid color-mix(in srgb, var(--color-maroon) 15%, transparent);
-    /* shrink gracefully on 360px */
+    background-color: var(--color-espresso);
+    border: 1px solid var(--color-border);
     flex-shrink: 0;
 }
 
 .cart-item-name {
     font-family: var(--font-heading);
-    color: var(--color-maroon);
+    color: var(--color-offwhite);
     font-weight: 700;
     word-break: break-word;
 }
@@ -45,19 +44,19 @@
 }
 
 .line-total {
-    color: var(--color-maroon);
+    color: var(--color-gold);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
 }
 
-/* ── Quantity Control (+/- buttons) ─────────────────────────────────────── */
+/* -- Quantity Control (+/- buttons) ------------------------------------- */
 .qty-control {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    background-color: var(--color-cream);
-    border: 1px solid color-mix(in srgb, var(--color-maroon) 20%, transparent);
+    background-color: var(--color-espresso);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 0.2rem 0.45rem;
 }
@@ -97,23 +96,23 @@
     color: var(--color-offwhite);
 }
 
-/* Inline quantity limit error (aria-live="polite" is on the div in HTML) */
+/* Inline quantity limit error */
 .qty-error {
-    color: var(--color-maroon);
+    color: var(--color-danger);
     font-size: 0.8rem;
     font-weight: 600;
     min-height: 1.2rem;
 }
 
-/* Remove button – 44px min touch target */
+/* Remove button - 44px min touch target */
 .btn-remove {
     background-color: transparent;
-    color: var(--color-maroon);
-    border: 1px solid var(--color-maroon);
+    color: var(--color-offwhite-muted);
+    border: 1px solid var(--color-border);
     font-weight: 600;
     font-size: 0.86rem;
     min-height: 44px;
-    padding: 0.4rem 0.85rem;
+    padding: 0.4rem 0.95rem;
     border-radius: 50rem;
     transition: all var(--transition-base);
     white-space: nowrap;
@@ -121,8 +120,9 @@
 
 .btn-remove:hover,
 .btn-remove:focus-visible {
-    background-color: var(--color-maroon);
-    color: var(--color-white);
+    background-color: rgba(255, 123, 123, 0.14);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
 }
 
 .btn-remove:focus-visible {
@@ -130,11 +130,11 @@
     outline-offset: 3px;
 }
 
-/* ── Order Summary Card ──────────────────────────────────────────────────── */
+/* -- Order Summary Card -------------------------------------------------- */
 .cart-summary-card {
-    background-color: var(--color-white);
-    color: var(--color-text);
-    border: 1px solid color-mix(in srgb, var(--color-maroon) 12%, transparent);
+    background-color: var(--color-charcoal);
+    color: var(--color-offwhite);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: 1.75rem;
     box-shadow: var(--shadow-soft);
@@ -149,29 +149,33 @@
 }
 
 .summary-divider {
-    border-color: color-mix(in srgb, var(--color-maroon) 15%, transparent);
+    border-color: var(--color-border);
+    opacity: 1;
 }
 
-/* aria-live region for cart totals */
 .summary-total {
     color: var(--color-gold);
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.4rem;
+    font-size: 1.45rem;
 }
 
-/* ── Promo Code Input ────────────────────────────────────────────────────── */
-.promo-label { color: var(--color-maroon); }
+/* -- Promo Code Input ---------------------------------------------------- */
+.promo-label { color: var(--color-offwhite); }
 
 .promo-input {
-    background-color: var(--color-cream);
-    color: var(--color-text);
-    border: 1px solid color-mix(in srgb, var(--color-maroon) 25%, transparent);
+    background-color: var(--color-espresso);
+    color: var(--color-offwhite);
+    border: 1px solid var(--color-border);
+}
+
+.promo-input::placeholder {
+    color: rgba(250, 243, 224, 0.48);
 }
 
 .promo-input:focus {
-    background-color: var(--color-white);
-    color: var(--color-text);
+    background-color: var(--color-espresso);
+    color: var(--color-offwhite);
     border-color: var(--color-orange);
     box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.25);
     outline: none;
@@ -184,10 +188,10 @@
     min-height: 1.25rem;
 }
 
-.promo-message.is-error  { color: var(--color-maroon); }
-.promo-message.is-success { color: var(--color-orange); }
+.promo-message.is-error  { color: var(--color-danger); }
+.promo-message.is-success { color: var(--color-gold); }
 
-/* ── Primary & Outline Buttons – 44px min height ─────────────────────────── */
+/* -- Primary & Outline Buttons - 44px min height ------------------------- */
 .btn-flavour-primary,
 .btn-flavour-outline {
     min-height: 44px;
@@ -196,7 +200,7 @@
 .btn-flavour-primary:focus-visible,
 .btn-flavour-outline:focus-visible,
 .btn-flavour-maroon:focus-visible {
-    outline: 3px solid var(--color-orange);
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
 }
 
@@ -209,19 +213,19 @@
     box-shadow: none;
 }
 
-/* ── Empty Cart Card ─────────────────────────────────────────────────────── */
+/* -- Empty Cart Card ----------------------------------------------------- */
 .empty-cart-box {
-    background-color: var(--color-white);
-    border: 1px dashed color-mix(in srgb, var(--color-maroon) 30%, transparent);
+    background-color: var(--color-charcoal);
+    border: 1px dashed rgba(245, 158, 11, 0.35);
     border-radius: var(--radius-lg);
     padding: 3rem 1.5rem;
     box-shadow: var(--shadow-soft);
 }
 
-.empty-cart-title  { color: var(--color-maroon); }
-.empty-cart-badge  { color: var(--color-orange); font-weight: 600; font-size: 0.9rem; }
+.empty-cart-title  { color: var(--color-offwhite); }
+.empty-cart-badge  { color: var(--color-gold); font-weight: 600; font-size: 0.9rem; }
 
-/* ── Responsive breakpoints ─────────────────────────────────────────────── */
+/* -- Responsive breakpoints ---------------------------------------------- */
 @media (max-width: 575.98px) {
     .cart-item-row .row > div {
         width: 100%;

@@ -15,22 +15,11 @@
     'rice-curry': {
       filters: [
         'All',
-        'Biryani & Pulao',
         'Karahi & Handi',
         'Signature Curries',
         'Daal & Rice'
       ],
       items: [
-        {
-          id: 'rc-1',
-          name: 'Karachi Chicken Dum Biryani',
-          category: 'Biryani & Pulao',
-          portion: 'Full Serving',
-          rating: '4.9',
-          price: 1150,
-          description: 'Fragrant basmati rice layered with spiced chicken.',
-          image: '../images/menu/rc-1.jpg'
-        },
         {
           id: 'rc-2',
           name: 'Shahi Mutton Kunna',
@@ -190,7 +179,7 @@
           portion: 'Regular Bowl',
           rating: '4.7',
           price: 240,
-          description: 'Fresh cucumber, tomatoes, onions and coriander.',
+          description: 'Fresh cucumber, tomatoes, onions, and coriander.',
           image: '../images/menu/sa-3.jpg'
         },
         {
@@ -286,8 +275,7 @@
     });
 
     if (countEl) {
-      countEl.textContent = filtered.length +
-        (filtered.length === 1 ? ' Dish Available' : ' Dishes Available');
+      countEl.textContent = String(filtered.length);
     }
 
     grid.innerHTML = '';
@@ -456,7 +444,7 @@
 
     updateView('All');
 
-    if (searchInput) {
+    if (searchInput && !window.FlavourGlobalSearchActive) {
       searchInput.addEventListener('input', function () {
         currentSearch = this.value;
 

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore The Flavour Lounge special deals, combo platters, and limited-time discounts on biryani and charcoal BBQ.">
     <title>Special Deals | The Flavour Lounge</title>
 
     <!-- Google Fonts: Playfair Display & Poppins (shared with index.html) -->
@@ -29,9 +30,12 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -80,42 +84,49 @@
     </header>
 
     <!-- Semantic Main Content Area -->
-    <main id="main-content" class="section-padding">
-        <div class="container">
+    <main id="main-content">
 
-            <!-- Page Heading Section -->
-            <section class="text-center mb-5">
-                <span class="section-eyebrow">
-                    <i class="bi bi-stars me-1" aria-hidden="true"></i>Chef's Spotlight
-                </span>
-                <h1 class="hero-title mt-2 mb-2">
-                    Chef's Combos &amp; Discounts
-                </h1>
-                <div class="section-divider"></div>
-                <p class="text-muted mx-auto deals-subtitle mb-0">
-                    Handcrafted Pakistani platters, aromatic biryanis, and sizzling charcoal BBQ combos at special dine-in and takeaway prices.
-                </p>
-            </section>
-
-            <!-- Category Filter Pills (handled by js/deals.js) -->
-            <section class="mb-4" aria-label="Deal Categories">
-                <div class="d-flex flex-wrap justify-content-center gap-2" id="categoryFilters">
-                    <button type="button" class="btn filter-btn active" data-category="All">All Deals</button>
-                    <button type="button" class="btn filter-btn" data-category="Biryani">Biryani</button>
-                    <button type="button" class="btn filter-btn" data-category="BBQ">BBQ</button>
-                    <button type="button" class="btn filter-btn" data-category="Combos">Combos</button>
-                    <button type="button" class="btn filter-btn" data-category="Drinks">Drinks</button>
+        <!-- Hero Section (Aligned with about.html) -->
+        <section class="page-hero" aria-labelledby="deals-heading">
+            <div class="container position-relative">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <span class="page-hero-pill">
+                            <i class="bi bi-stars" aria-hidden="true"></i>Chef&rsquo;s Spotlight
+                        </span>
+                        <h1 id="deals-heading" class="hero-title">
+                            Chef&rsquo;s Combos &amp; <span>Discounts</span>
+                        </h1>
+                        <p class="hero-subtitle mb-0">
+                            Handcrafted Pakistani platters, aromatic biryanis, and sizzling charcoal BBQ combos at special dine-in and takeaway prices.
+                        </p>
+                    </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <!-- Bootstrap Grid where deal cards are rendered by JavaScript -->
-            <section aria-label="Special Deals List">
-                <div id="dealsGrid" class="row g-4">
+        <!-- Deals Catalog Section -->
+        <section class="page-section-espresso" aria-label="Special Deals Catalog">
+            <div class="container">
+
+                <!-- Category Filter Pills (handled by js/deals.js) -->
+                <div class="mb-5" aria-label="Deal Categories">
+                    <div class="d-flex flex-wrap justify-content-center gap-2" id="categoryFilters">
+                        <button type="button" class="btn filter-btn active" data-category="All">All Deals</button>
+                        <button type="button" class="btn filter-btn" data-category="Biryani">Biryani</button>
+                        <button type="button" class="btn filter-btn" data-category="BBQ">BBQ</button>
+                        <button type="button" class="btn filter-btn" data-category="Combos">Combos</button>
+                    </div>
+                </div>
+
+                <!-- Bootstrap Grid where deal cards are rendered by JavaScript -->
+                <div id="dealsGrid" class="row g-4" aria-label="Special Deals List">
                     <!-- Deal cards are injected dynamically from js/deals.js -->
                 </div>
-            </section>
 
-        </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Bootstrap Toast Container for "Added to cart" notifications -->
@@ -157,9 +168,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
-            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
-            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
+            <li>Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM</li>
+            <li>Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM</li>
+            <li>Sunday: 1:00 PM &ndash; 10:00 PM</li>
           </ul>
         </div>
 
@@ -191,8 +202,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 
