@@ -622,4 +622,22 @@ document.addEventListener("DOMContentLoaded", function () {
         activeSort = sortSelect.value;
         renderReviews();
     });
+
+    // "Write a review" button: smoothly scrolls down to the review form and focuses the first star
+    const writeReviewBtn = document.getElementById("writeReviewBtn");
+    if (writeReviewBtn) {
+        writeReviewBtn.addEventListener("click", function (event) {
+            const formSection = document.getElementById("reviewFormSection");
+            if (formSection) {
+                event.preventDefault();
+                formSection.scrollIntoView({ behavior: "smooth" });
+
+                // Accessible focus: move focus to the first star button in the rating input
+                const firstStar = document.querySelector("#starRatingInput .star-btn");
+                if (firstStar) {
+                    firstStar.focus();
+                }
+            }
+        });
+    }
 });

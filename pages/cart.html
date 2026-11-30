@@ -29,9 +29,12 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -111,72 +114,98 @@
                     <!-- Order Summary Card -->
                     <div class="col-lg-4">
                         <aside class="cart-summary-card" aria-label="Order Summary">
-                            <h2 class="h4 mb-3">Order Summary</h2>
+                            <!-- Desktop Heading (visible on screens >= 768px) -->
+                            <h2 class="h4 mb-3 d-none d-md-block">Order Summary</h2>
 
-                            <!-- aria-live="polite" so screen readers announce total changes automatically -->
-                            <div aria-live="polite" aria-atomic="true">
-
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="summary-label">Subtotal</span>
-                                <span id="summarySubtotal" class="fw-semibold">Rs. 0</span>
-                            </div>
-
-                            <!-- Discount row is only shown when a valid promo code is applied -->
-                            <div id="discountRow" class="d-flex justify-content-between mb-2 d-none">
-                                <span class="summary-discount-label">
-                                    Discount (<span id="appliedPromoLabel"></span>)
-                                </span>
-                                <span id="summaryDiscount" class="summary-discount-value">- Rs. 0</span>
-                            </div>
-
-                            <div class="d-flex justify-content-between mb-2">
-                                <span class="summary-label">Delivery Fee</span>
-                                <span id="summaryDelivery" class="fw-semibold">Rs. 0</span>
-                            </div>
-
-                            <div class="d-flex justify-content-between mb-3">
-                                <span class="summary-label">Tax (5%)</span>
-                                <span id="summaryTax" class="fw-semibold">Rs. 0</span>
-                            </div>
-
-                            <hr class="summary-divider">
-
-                            <div class="d-flex justify-content-between align-items-center mb-4">
-                                <span class="fw-bold">Total</span>
-                                <span id="summaryTotal" class="summary-total">Rs. 0</span>
-                            </div>
-
-                            </div><!-- end aria-live -->
-
-                            <!-- Promo Code Form -->
-                            <form id="promoForm" class="mb-4" novalidate>
-                                <label for="promoInput" class="form-label small fw-semibold promo-label">
-                                    Promo Code
-                                </label>
-                                <div class="input-group">
-                                    <input
-                                        type="text"
-                                        id="promoInput"
-                                        class="form-control promo-input"
-                                        placeholder="FLAVOUR10 or WELCOME100"
-                                        aria-describedby="promoMessage"
-                                    >
-                                    <button type="submit" id="applyPromoBtn" class="btn btn-flavour-maroon rounded-end">
-                                        Apply
-                                    </button>
-                                </div>
-                                <div id="promoMessage" class="promo-message mt-2" role="status" aria-live="polite"></div>
-                            </form>
-
-                            <!-- Proceed to Checkout Button -->
-                            <div class="d-grid">
-                                <a
-                                    id="checkoutBtn"
-                                    href="checkout.html"
-                                    class="btn btn-flavour-primary text-center"
+                            <!-- Mobile Collapsible Accordion Header (< 768px, closed by default) -->
+                            <div class="d-md-none">
+                                <button
+                                    type="button"
+                                    id="summaryAccordionToggle"
+                                    class="summary-accordion-toggle collapsed w-100"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#summaryAccordionCollapse"
+                                    aria-expanded="false"
+                                    aria-controls="summaryAccordionCollapse"
+                                    aria-label="Toggle Order Summary and Promo Code details"
                                 >
-                                    Proceed to Checkout
-                                </a>
+                                    <span class="d-flex align-items-center gap-2">
+                                        <i class="bi bi-receipt text-warning" aria-hidden="true"></i>
+                                        <span class="fw-semibold">Order Summary &amp; Promo</span>
+                                    </span>
+                                    <i class="bi bi-chevron-down accordion-arrow" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <!-- Collapsible Content (closed by default on mobile, always visible on desktop) -->
+                            <div id="summaryAccordionCollapse" class="collapse">
+                                <div class="summary-collapse-body pt-3 pt-md-0">
+                                    <!-- aria-live="polite" so screen readers announce total changes automatically -->
+                                    <div aria-live="polite" aria-atomic="true">
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="summary-label">Subtotal</span>
+                                        <span id="summarySubtotal" class="fw-semibold">Rs. 0</span>
+                                    </div>
+
+                                    <!-- Discount row is only shown when a valid promo code is applied -->
+                                    <div id="discountRow" class="d-flex justify-content-between mb-2 d-none">
+                                        <span class="summary-discount-label">
+                                            Discount (<span id="appliedPromoLabel"></span>)
+                                        </span>
+                                        <span id="summaryDiscount" class="summary-discount-value">- Rs. 0</span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="summary-label">Delivery Fee</span>
+                                        <span id="summaryDelivery" class="fw-semibold">Rs. 0</span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="summary-label">Tax (5%)</span>
+                                        <span id="summaryTax" class="fw-semibold">Rs. 0</span>
+                                    </div>
+
+                                    <hr class="summary-divider">
+
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <span class="fw-bold">Total</span>
+                                        <span id="summaryTotal" class="summary-total">Rs. 0</span>
+                                    </div>
+
+                                    </div><!-- end aria-live -->
+
+                                    <!-- Promo Code Form -->
+                                    <form id="promoForm" class="mb-4" novalidate>
+                                        <label for="promoInput" class="form-label small fw-semibold promo-label">
+                                            Promo Code
+                                        </label>
+                                        <div class="input-group">
+                                            <input
+                                                type="text"
+                                                id="promoInput"
+                                                class="form-control promo-input"
+                                                placeholder="FLAVOUR10 or WELCOME100"
+                                                aria-describedby="promoMessage"
+                                            >
+                                            <button type="submit" id="applyPromoBtn" class="btn btn-flavour-maroon rounded-end">
+                                                Apply
+                                            </button>
+                                        </div>
+                                        <div id="promoMessage" class="promo-message mt-2" role="status" aria-live="polite"></div>
+                                    </form>
+
+                                    <!-- Proceed to Checkout Button (Desktop only; on mobile the sticky bottom bar handles checkout) -->
+                                    <div class="d-grid d-none d-md-block">
+                                        <a
+                                            id="checkoutBtn"
+                                            href="checkout.html"
+                                            class="btn btn-flavour-primary text-center"
+                                        >
+                                            Proceed to Checkout
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </aside>
                     </div>
@@ -254,6 +283,42 @@
       <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
+
+    <!-- Mobile Sticky Bottom Bar (Visible on mobile screens < 768px only) -->
+    <div id="mobileStickyBar" class="mobile-sticky-bar d-md-none" role="region" aria-label="Mobile Checkout Bar">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="mobile-sticky-info">
+                <span class="mobile-sticky-label text-muted">Total</span>
+                <span id="mobileStickyTotal" class="mobile-sticky-total">Rs. 0</span>
+            </div>
+            <a
+                id="mobileCheckoutBtn"
+                href="checkout.html"
+                class="btn btn-flavour-primary mobile-checkout-btn"
+                aria-label="Proceed to Checkout"
+            >
+                Proceed to Checkout
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap Toast Container for Item Removal with 5s Undo -->
+    <div class="toast-container position-fixed start-50 translate-middle-x p-3 cart-toast-container" aria-live="polite" aria-atomic="true">
+        <div id="cartToast" class="toast align-items-center border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex align-items-center justify-content-between p-2">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle-fill text-warning fs-5" aria-hidden="true"></i>
+                    <span id="toastMessage" class="fw-medium">Item removed</span>
+                </div>
+                <div class="d-flex align-items-center gap-2 pe-1">
+                    <button type="button" id="toastUndoBtn" class="btn btn-undo" aria-label="Undo item removal">
+                        Undo
+                    </button>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close notification"></button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Bootstrap 5 JS Bundle via CDN -->
     <script

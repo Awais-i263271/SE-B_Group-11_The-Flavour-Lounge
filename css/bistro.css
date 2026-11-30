@@ -235,6 +235,19 @@ select:focus-visible {
   transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
 }
 
+.btn-bistro-primary.btn-sm,
+.add-to-cart-btn {
+  background-color: #ff6b00;
+  color: #120f0d;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
 .btn-bistro-primary:hover,
 .btn-bistro-primary:focus-visible {
   background-color: var(--color-gold);
