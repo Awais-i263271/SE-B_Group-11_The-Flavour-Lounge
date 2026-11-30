@@ -8,6 +8,7 @@
      --color-gold     : #F59E0B (Prices, ratings, and borders)
    ========================================================================== */
 
+<<<<<<< HEAD
 /* ── Section & Subtitle Spacing ──────────────────────────────────────────── */
 .deals-subtitle {
     max-width: 38rem;
@@ -20,6 +21,12 @@
     margin-bottom: 2rem;
 }
 
+=======
+/* -- Responsive helpers -------------------------------------------------- */
+.deals-subtitle { max-width: 38rem; }
+
+/* -- Category Filter Pills ----------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .filter-btn {
     background-color: var(--color-espresso);
     color: var(--color-offwhite);
@@ -50,7 +57,11 @@
     outline-offset: 3px;
 }
 
+<<<<<<< HEAD
 /* ── Deal Cards (Equal Heights & Structured Layout) ───────────────────────── */
+=======
+/* -- Deal Cards ---------------------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .deal-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -179,6 +190,7 @@
     line-height: 1.1;
 }
 
+<<<<<<< HEAD
 .old-price {
     color: rgba(250, 243, 224, 0.62);
     text-decoration: line-through;
@@ -187,6 +199,9 @@
 }
 
 /* "Add to Cart" Button – Larger, Clearer & Accessible (48px Height) */
+=======
+/* "Add to Cart" button - 44px min touch target, visible focus */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .btn-add-deal {
     min-height: 48px;
     padding: 0.7rem 1.25rem;
@@ -234,7 +249,11 @@
     box-shadow: var(--shadow-card);
 }
 
+<<<<<<< HEAD
 /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+=======
+/* -- Responsive breakpoints ---------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 @media (max-width: 575.98px) {
     #categoryFilters {
         flex-direction: column;

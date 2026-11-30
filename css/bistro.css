@@ -34,6 +34,7 @@
 /* Base Layout & Typography */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 section[id] {
@@ -180,18 +181,20 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background-color: rgba(250, 243, 224, 0.08);
-  border: 1px solid rgba(250, 243, 224, 0.24);
+  background-color: rgba(250, 243, 224, 0.06);
+  border: 1px solid rgba(250, 243, 224, 0.22);
   border-radius: 50rem;
-  padding: 0.45rem 1rem !important;
+  padding: 0.45rem 1.05rem !important;
   color: var(--color-offwhite) !important;
+  font-weight: 600 !important;
+  transition: background-color var(--transition-base), border-color var(--transition-base), color var(--transition-base);
 }
 
 .nav-cart-link:hover,
 .nav-cart-link:focus-visible {
   background-color: var(--color-orange);
   border-color: var(--color-orange);
-  color: var(--color-espresso) !important;
+  color: var(--color-offwhite) !important;
 }
 
 .nav-cart-link.active::after {
@@ -200,21 +203,23 @@ select:focus-visible {
 
 .cart-badge {
   background-color: var(--color-orange);
-  color: var(--color-espresso);
+  color: var(--color-offwhite);
   font-size: 0.75rem;
   font-weight: 700;
-  min-width: 1.45rem;
-  height: 1.45rem;
+  min-width: 1.4rem;
+  height: 1.4rem;
   padding: 0 0.4rem;
   border-radius: 50rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
-.nav-cart-link:hover .cart-badge {
+.nav-cart-link:hover .cart-badge,
+.nav-cart-link:focus-visible .cart-badge {
   background-color: var(--color-espresso);
-  color: var(--color-offwhite);
+  color: var(--color-gold);
 }
 
 /* ==========================================================================
@@ -228,6 +233,19 @@ select:focus-visible {
   padding: 0.62rem 1.45rem;
   border-radius: 50rem;
   transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.btn-bistro-primary.btn-sm,
+.add-to-cart-btn {
+  background-color: #ff6b00;
+  color: #120f0d;
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
 }
 
 .btn-bistro-primary:hover,
@@ -297,6 +315,15 @@ select:focus-visible {
   padding: 4rem 0 3.5rem;
   position: relative;
   overflow: hidden;
+}
+
+.bistro-hero-common {
+  padding: 3.25rem 0 2.75rem;
+}
+
+.bistro-hero-common .bistro-hero-subtitle {
+  max-width: 48rem;
+  min-height: 3.3rem;
 }
 
 .bistro-hero-compact {
@@ -398,7 +425,7 @@ select:focus-visible {
   height: 3px;
   background-color: var(--color-orange);
   border-radius: 2px;
-  margin-bottom: 1.25rem;
+  margin: 0 0 1.25rem;
 }
 
 .section-divider-center {
@@ -607,6 +634,56 @@ select:focus-visible {
 
 .search-wrap {
   position: relative;
+  width: 100%;
+}
+
+/* Match Rice & Curry card width and shape exactly on Desi & Chinese pages */
+.desi-section .bistro-card,
+.chinese-category-section .bistro-card,
+.global-search-section .bistro-card {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(250, 243, 224, 0.12);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.desi-section .bistro-card-img-wrap,
+.chinese-category-section .bistro-card-img-wrap,
+.global-search-section .bistro-card-img-wrap {
+  aspect-ratio: 16 / 10;
+}
+
+.desi-section .bistro-card-img,
+.chinese-category-section .bistro-card-img,
+.global-search-section .bistro-card-img {
+  width: 100%;
+  height: 100%;
+}
+
+.desi-section .bistro-card-body,
+.chinese-category-section .bistro-card-body,
+.global-search-section .bistro-card-body {
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.desi-section .bistro-card-body > .border-top,
+.chinese-category-section .bistro-card-body > .border-top,
+.global-search-section .bistro-card-body > .border-top {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-top: 0.85rem !important;
+}
+
+.desi-section .bistro-card-body > .border-top .btn,
+.chinese-category-section .bistro-card-body > .border-top .btn,
+.global-search-section .bistro-card-body > .border-top .btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .search-wrap-icon {

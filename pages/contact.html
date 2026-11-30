@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact The Flavour Lounge in F-10 Markaz, Islamabad â€” send an inquiry, book catering, or check our opening hours and delivery details.">
+  <meta name="description" content="Contact The Flavour Lounge in F-10 Markaz, Islamabad &mdash; send an inquiry, book catering, or check our opening hours and delivery details.">
   <title>Contact Us | The Flavour Lounge</title>
 
   <!-- Google Fonts: Playfair Display & Poppins -->
@@ -19,47 +19,7 @@
   <link rel="stylesheet" href="../css/style.css">
 
   <style>
-    /* â”€â”€ Contact Page Local Styles â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-    .contact-hero {
-      background-color: var(--color-charcoal);
-      border-bottom: 1px solid var(--color-border-subtle);
-      padding: 4.5rem 0 3.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-hero::before {
-      content: '';
-      position: absolute;
-      top: -120px;
-      right: -90px;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 107, 0, 0.1) 0%, rgba(36, 31, 28, 0) 70%);
-      pointer-events: none;
-    }
-
-    .contact-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background-color: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--color-gold);
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.42rem 1rem;
-      border-radius: 50rem;
-    }
-
-    .contact-section {
-      background-color: var(--color-espresso);
-      padding: 4rem 0 5rem;
-    }
-
+    /* -- Contact Page Local Styles ----------------------------------------- */
     .contact-card {
       background-color: var(--color-charcoal);
       border: 1px solid var(--color-border-subtle);
@@ -169,9 +129,12 @@
   <header>
     <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -220,17 +183,17 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="contact-hero" aria-labelledby="contact-heading">
+    <!-- Hero Section (Aligned with about.html) -->
+    <section class="page-hero" aria-labelledby="contact-heading">
       <div class="container position-relative">
         <div class="row align-items-center">
           <div class="col-lg-8">
-            <span class="contact-pill">
+            <span class="page-hero-pill">
               <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
               Get In Touch
             </span>
             <h1 class="hero-title" id="contact-heading">
-              We'd Love to <span>Hear From You</span>
+              We&rsquo;d Love to <span>Hear From You</span>
             </h1>
             <p class="hero-subtitle mb-0">
               Have a question about an order, planning a private event or bulk catering, or want to share
@@ -242,7 +205,7 @@
     </section>
 
     <!-- Contact Form & Details Grid -->
-    <section class="contact-section" aria-label="Contact Form and Restaurant Details">
+    <section class="page-section-espresso" aria-label="Contact Form and Restaurant Details">
       <div class="container">
         <div class="row g-4 align-items-start">
 
@@ -319,7 +282,7 @@
                       id="contactMessage"
                       name="message"
                       rows="5"
-                      placeholder="Tell us how we can help â€” include your order number or event date if applicable."
+                      placeholder="Tell us how we can help &mdash; include your order number or event date if applicable."
                       required
                     ></textarea>
                     <div class="invalid-feedback">Please enter your message.</div>
@@ -377,16 +340,16 @@
                 </div>
               </div>
               <div class="hours-row">
-                <span class="hours-day">Mon â€“ Thu</span>
-                <span class="hours-time">12:00 PM â€“ 10:30 PM</span>
+                <span class="hours-day">Mon &ndash; Thu</span>
+                <span class="hours-time">12:00 PM &ndash; 10:30 PM</span>
               </div>
               <div class="hours-row">
-                <span class="hours-day">Fri â€“ Sat</span>
-                <span class="hours-time">12:00 PM â€“ 11:30 PM</span>
+                <span class="hours-day">Fri &ndash; Sat</span>
+                <span class="hours-time">12:00 PM &ndash; 11:30 PM</span>
               </div>
               <div class="hours-row">
                 <span class="hours-day">Sunday</span>
-                <span class="hours-time">1:00 PM â€“ 10:00 PM</span>
+                <span class="hours-time">1:00 PM &ndash; 10:00 PM</span>
               </div>
             </div>
 
@@ -441,9 +404,9 @@
         <div class="col-sm-6 col-lg-3">
           <h6 class="footer-heading">Opening Hours</h6>
           <ul class="list-unstyled small d-grid gap-2 mb-0">
-            <li>Mon â€“ Thu: 12:00 PM â€“ 10:30 PM</li>
-            <li>Fri â€“ Sat: 12:00 PM â€“ 11:30 PM</li>
-            <li>Sunday: 1:00 PM â€“ 10:00 PM</li>
+            <li>Mon &ndash; Thu: 12:00 PM &ndash; 10:30 PM</li>
+            <li>Fri &ndash; Sat: 12:00 PM &ndash; 11:30 PM</li>
+            <li>Sunday: 1:00 PM &ndash; 10:00 PM</li>
           </ul>
         </div>
 
@@ -475,8 +438,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 

@@ -7,7 +7,7 @@
 // Points to the first deal image; swap for a dedicated placeholder if one exists.
 const DEAL_IMG_PLACEHOLDER = "../images/deals/karachi-biryani-feast.jpg";
 
-// Array of 6 realistic Pakistani restaurant deals
+// Array of 5 realistic Pakistani restaurant deals
 const deals = [
     {
         id: "deal-1",
@@ -78,20 +78,6 @@ const deals = [
         imgWidth: 600,
         imgHeight: 320,
         alt: "Charcoal grilled Chicken Tikka pieces served with crispy Tandoori Parathas"
-    },
-    {
-        id: "deal-6",
-        name: "Mint Margarita & Kashmiri Chai Pair",
-        items: "1 Chilled Fresh Mint Lemonade Pitcher paired with 2 Hot Pistachio Kashmiri Pink Chais.",
-        oldPrice: 1200,
-        newPrice: 840,
-        category: "Drinks",
-        badge: "Available",
-        rating: "4.9",
-        image: "../images/deals/mint-margarita-kashmiri-chai.jpg",
-        imgWidth: 600,
-        imgHeight: 320,
-        alt: "Refreshing Mint Lemonade pitcher alongside cups of Kashmiri Pink Chai"
     }
 ];
 

@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read verified guest reviews and share your dining experience at The Flavour Lounge.">
     <title>Customer Testimonials | The Flavour Lounge</title>
 
     <!-- Google Fonts: Playfair Display & Poppins (shared with index.html) -->
@@ -29,9 +30,12 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-flavour sticky-top" aria-label="Primary Navigation">
       <div class="container">
-        <a class="navbar-brand" href="../index.html">
+        <a class="navbar-brand brand-logo" href="../index.html">
           <i class="bi bi-fire brand-accent" aria-hidden="true"></i>
-          <span>The Flavour <span class="brand-accent">Lounge</span></span>
+          <div class="brand-text-group">
+            <span class="brand-title">The Flavour <span class="brand-accent highlight">Lounge</span></span>
+            <span class="brand-subtitle">SE-B Group 11</span>
+          </div>
         </a>
 
         <button
@@ -80,39 +84,42 @@
     </header>
 
     <!-- Semantic Main Content Area -->
-    <main id="main-content" class="section-padding">
-        <div class="container">
+    <main id="main-content">
 
-            <!-- Page Heading Section -->
-            <section class="text-center mb-4">
-                <span class="section-eyebrow">
-                    <i class="bi bi-chat-quote me-1" aria-hidden="true"></i>Guest Voices
-                </span>
-                <h1 class="hero-title mt-2 mb-2">
-                    Customer Testimonials
-                </h1>
-                <div class="section-divider"></div>
-                <p class="text-muted mx-auto reviews-subtitle mb-0">
-                    Read honest feedback from our dine-in and delivery guests across our signature Pakistani dishes.
-                </p>
-            </section>
+        <!-- Hero Section (Aligned with about.html) -->
+        <section class="page-hero" aria-labelledby="reviews-heading">
+            <div class="container position-relative">
+                <div class="reviews-hero-flex" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;">
+                    <div style="flex: 1 1 360px;">
+                        <span class="page-hero-pill">
+                            <i class="bi bi-chat-quote" aria-hidden="true"></i>Guest Voices
+                        </span>
+                        <h1 id="reviews-heading" class="hero-title">
+                            Customer <span>Testimonials</span>
+                        </h1>
+                        <p class="hero-subtitle mb-0">
+                            Read honest feedback from our dine-in and delivery guests across our signature Pakistani dishes.
+                        </p>
+                    </div>
 
-            <!-- Overall Rating Summary Card -->
-            <section class="mb-5" aria-label="Overall Rating Summary">
-                <div class="rating-summary-card mx-auto text-center">
-                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
-                        <div>
-                            <span id="avgRatingValue" class="avg-rating-number">0.0</span>
-                            <span class="text-muted small">/ 5.0</span>
-                        </div>
-                        <div class="text-sm-start">
-                            <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
-                            <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
-                                <!-- Stars rendered dynamically by js/reviews.js -->
+                    <!-- Overall Rating Summary Card -->
+                    <div aria-label="Overall Rating Summary">
+                        <div class="rating-summary-card text-center">
+                            <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                                <div>
+                                    <span id="avgRatingValue" class="avg-rating-number">0.0</span>
+                                    <span class="text-muted small">/ 5.0</span>
+                                </div>
+                                <div class="text-sm-start">
+                                    <!-- aria-live so screen readers announce the updated rating after a new review is submitted -->
+                                    <div id="avgRatingStars" class="fs-5 mb-1" aria-live="polite" aria-label="Average customer rating">
+                                        <!-- Stars rendered dynamically by js/reviews.js -->
+                                    </div>
+                                    <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
+                                        0 Reviews
+                                    </p>
+                                </div>
                             </div>
-                            <p id="totalReviewsCount" class="mb-0 small text-muted fw-medium" aria-live="polite">
-                                0 Reviews
-                            </p>
                         </div>
                     </div>
                     <!-- Clear "Write a review" button near the top that scrolls down to the form -->
@@ -122,11 +129,22 @@
                         </a>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
+<<<<<<< HEAD
             <!-- Submit Your Review Form (above the testimonials) -->
             <section id="reviewFormSection" class="mb-5" aria-label="Submit Your Review">
                 <div class="review-form-card mx-auto">
+=======
+        <!-- Reviews Content Section -->
+        <section class="page-section-espresso" aria-label="Customer Reviews and Submission">
+            <div class="container">
+
+                <!-- Submit Your Review Form (above the testimonials) -->
+                <div class="mb-5" aria-label="Submit Your Review">
+                    <div class="review-form-card mx-auto">
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
                     <h2 class="h3 mb-1">Submit Your Review</h2>
                     <p class="text-muted small mb-3">
                         Share your dining experience with The Flavour Lounge. Fields marked with * are required.
@@ -208,13 +226,96 @@
                                     aria-describedby="dishHelper dishError"
                                 >
                                     <option value="">Select a dish...</option>
-                                    <option value="Karachi Chicken Dum Biryani">Karachi Chicken Dum Biryani</option>
-                                    <option value="Seekh Kabab &amp; Malai Boti Platter">Seekh Kabab &amp; Malai Boti Platter</option>
-                                    <option value="Lahori Chicken Makhni Karahi">Lahori Chicken Makhni Karahi</option>
-                                    <option value="Shahi Mutton Sindhi Biryani">Shahi Mutton Sindhi Biryani</option>
-                                    <option value="Charcoal Chicken Tikka &amp; Paratha">Charcoal Chicken Tikka &amp; Paratha</option>
-                                    <option value="Mint Margarita &amp; Kashmiri Chai">Mint Margarita &amp; Kashmiri Chai</option>
-                                    <option value="Peshawari Chapli Kabab">Peshawari Chapli Kabab</option>
+                                    <optgroup label="Biryani Bazaar">
+                                        <option value="Karachi Biryani">Karachi Biryani</option>
+                                        <option value="Sindhi Biryani">Sindhi Biryani</option>
+                                        <option value="Hyderabadi Biryani">Hyderabadi Biryani</option>
+                                        <option value="Lucknowi Biryani">Lucknowi Biryani</option>
+                                        <option value="Afghani Biryani">Afghani Biryani</option>
+                                        <option value="Beef Biryani">Beef Biryani</option>
+                                        <option value="Matka Biryani">Matka Biryani</option>
+                                        <option value="Mutton BBQ Biryani">Mutton BBQ Biryani</option>
+                                    </optgroup>
+                                    <optgroup label="Karahi Kingdom">
+                                        <option value="Chicken Karahi">Chicken Karahi</option>
+                                        <option value="Chicken Peshawari Karahi">Chicken Peshawari Karahi</option>
+                                        <option value="Chicken Shinwari Karahi">Chicken Shinwari Karahi</option>
+                                        <option value="Chicken Handi Karahi">Chicken Handi Karahi</option>
+                                        <option value="Makhni Karahi">Makhni Karahi</option>
+                                        <option value="Beef Karahi">Beef Karahi</option>
+                                        <option value="Mutton Karahi">Mutton Karahi</option>
+                                        <option value="Mutton Nalli Karahi">Mutton Nalli Karahi</option>
+                                        <option value="Mutton Namkeen Gosht">Mutton Namkeen Gosht</option>
+                                    </optgroup>
+                                    <optgroup label="Rice &amp; Curry">
+                                        <option value="Shahi Mutton Kunna">Shahi Mutton Kunna</option>
+                                        <option value="Lahori Chicken Makhni Handi">Lahori Chicken Makhni Handi</option>
+                                        <option value="Peshawari Charsi Mutton Karahi">Peshawari Charsi Mutton Karahi</option>
+                                        <option value="Special Daal Makhni">Special Daal Makhni</option>
+                                        <option value="Traditional Daal Chawal">Traditional Daal Chawal</option>
+                                    </optgroup>
+                                    <optgroup label="Tandoor Breads">
+                                        <option value="Roghni Sesame Naan">Roghni Sesame Naan</option>
+                                        <option value="Roasted Garlic &amp; Coriander Naan">Roasted Garlic &amp; Coriander Naan</option>
+                                        <option value="Peshawari Almond &amp; Coconut Naan">Peshawari Almond &amp; Coconut Naan</option>
+                                        <option value="Spiced Keema Stuffed Naan">Spiced Keema Stuffed Naan</option>
+                                        <option value="Flaky Lachha Tandoori Paratha">Flaky Lachha Tandoori Paratha</option>
+                                        <option value="Whole-Wheat Khamiri Roti">Whole-Wheat Khamiri Roti</option>
+                                    </optgroup>
+                                    <optgroup label="Sides &amp; Add-ons">
+                                        <option value="Mint &amp; Coriander Raita">Mint &amp; Coriander Raita</option>
+                                        <option value="Tamarind &amp; Plum Imli Chutney">Tamarind &amp; Plum Imli Chutney</option>
+                                        <option value="Fresh Kachumber Garden Salad">Fresh Kachumber Garden Salad</option>
+                                        <option value="Zeera &amp; Crispy Boondi Raita">Zeera &amp; Crispy Boondi Raita</option>
+                                        <option value="Loaded House Masala Fries">Loaded House Masala Fries</option>
+                                        <option value="Crispy Vegetable Samosa Trio">Crispy Vegetable Samosa Trio</option>
+                                    </optgroup>
+                                    <optgroup label="Chinese &mdash; Noodle Dynasty">
+                                        <option value="Chicken Chow Mein">Chicken Chow Mein</option>
+                                        <option value="Chicken Lo Mein">Chicken Lo Mein</option>
+                                        <option value="Hakka Noodles">Hakka Noodles</option>
+                                        <option value="Singapore Noodles">Singapore Noodles</option>
+                                        <option value="Chilli Noodles">Chilli Noodles</option>
+                                        <option value="Chilli Garlic Noodles">Chilli Garlic Noodles</option>
+                                        <option value="Beef Stir-Fried Noodles">Beef Stir-Fried Noodles</option>
+                                        <option value="Biang Biang Noodles">Biang Biang Noodles</option>
+                                        <option value="Dan Dan Noodles">Dan Dan Noodles</option>
+                                        <option value="Pan Fried Noodles">Pan Fried Noodles</option>
+                                        <option value="Tomato Egg Noodles">Tomato Egg Noodles</option>
+                                        <option value="Vegetable Chop Suey">Vegetable Chop Suey</option>
+                                    </optgroup>
+                                    <optgroup label="Chinese &mdash; Rice &amp; Wok Special">
+                                        <option value="Chicken Fried Rice">Chicken Fried Rice</option>
+                                        <option value="Vegetable Fried Rice">Vegetable Fried Rice</option>
+                                        <option value="Schezwan Rice">Schezwan Rice</option>
+                                        <option value="Chicken Manchurian">Chicken Manchurian</option>
+                                        <option value="Chicken Shashlik">Chicken Shashlik</option>
+                                        <option value="Chicken Chilli">Chicken Chilli</option>
+                                        <option value="Kung Pao Chicken">Kung Pao Chicken</option>
+                                        <option value="Lemon Chicken">Lemon Chicken</option>
+                                        <option value="Sesame Chicken">Sesame Chicken</option>
+                                        <option value="Chicken Cashew Nuts">Chicken Cashew Nuts</option>
+                                        <option value="Beef Chilli Dry">Beef Chilli Dry</option>
+                                        <option value="Chilli Garlic Prawns">Chilli Garlic Prawns</option>
+                                        <option value="Hot and Sour Soup Bowl">Hot and Sour Soup Bowl</option>
+                                        <option value="Crispy Spicy Wings">Crispy Spicy Wings</option>
+                                        <option value="Honey Garlic Wings">Honey Garlic Wings</option>
+                                        <option value="Dynamite Chicken">Dynamite Chicken</option>
+                                    </optgroup>
+                                    <optgroup label="Chinese &mdash; Sauce Station">
+                                        <option value="Signature Chilli Oil">Signature Chilli Oil</option>
+                                        <option value="Aged Soy Sauce">Aged Soy Sauce</option>
+                                        <option value="Spicy Schezwan Sauce">Spicy Schezwan Sauce</option>
+                                        <option value="Rich Oyster Sauce">Rich Oyster Sauce</option>
+                                        <option value="Sweet Chilli Sauce">Sweet Chilli Sauce</option>
+                                    </optgroup>
+                                    <optgroup label="Special Deals">
+                                        <option value="Karachi Chicken Dum Biryani Feast">Karachi Chicken Dum Biryani Feast</option>
+                                        <option value="Seekh Kabab &amp; Malai Boti Platter">Seekh Kabab &amp; Malai Boti Platter</option>
+                                        <option value="Lahori Family Karahi Combo">Lahori Family Karahi Combo</option>
+                                        <option value="Shahi Mutton Sindhi Biryani Deal">Shahi Mutton Sindhi Biryani Deal</option>
+                                        <option value="Charcoal Tikka &amp; Paratha Duo">Charcoal Tikka &amp; Paratha Duo</option>
+                                    </optgroup>
                                 </select>
                                 <!-- One-line helper text under dish dropdown -->
                                 <div id="dishHelper" class="helper-text mt-1">Choose the dish or platter you tasted from the menu.</div>
@@ -281,6 +382,7 @@
 
                         </div>
                     </form>
+<<<<<<< HEAD
                 </div>
             </section>
 
@@ -309,18 +411,43 @@
                             <option value="newest" selected>Newest</option>
                             <option value="highest">Highest rated</option>
                         </select>
+=======
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
                     </div>
                 </div>
-            </section>
 
-            <!-- Bootstrap Grid where review cards are rendered by JavaScript -->
-            <section aria-label="Customer Reviews List">
-                <div id="reviewsGrid" class="row g-4">
-                    <!-- Review cards are injected dynamically from js/reviews.js -->
+                <!-- Filter Buttons and Sort Dropdown -->
+                <div class="mb-4" aria-label="Filter and Sort Reviews">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 controls-bar">
+                        <!-- Star Filter Pills -->
+                        <div class="d-flex flex-wrap justify-content-center gap-2" id="ratingFilters" role="group" aria-label="Filter reviews by rating">
+                            <button type="button" class="btn filter-btn active" data-filter="all">All</button>
+                            <button type="button" class="btn filter-btn" data-filter="5">5 stars</button>
+                            <button type="button" class="btn filter-btn" data-filter="4">4 stars</button>
+                            <button type="button" class="btn filter-btn" data-filter="3-below">3 stars and below</button>
+                        </div>
+
+                        <!-- Sort Dropdown -->
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="sortReviews" class="small fw-semibold sort-label mb-0">Sort by:</label>
+                            <select id="sortReviews" class="form-select form-select-sm sort-select" aria-label="Sort reviews">
+                                <option value="newest" selected>Newest</option>
+                                <option value="highest">Highest rated</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-            </section>
 
-        </div>
+                <!-- Bootstrap Grid where review cards are rendered by JavaScript -->
+                <div aria-label="Customer Reviews List">
+                    <div id="reviewsGrid" class="row g-4">
+                        <!-- Review cards are injected dynamically from js/reviews.js -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- Bootstrap Success Toast Notification -->
@@ -396,8 +523,8 @@
             <i class="bi bi-youtube" aria-hidden="true"></i>
           </a>
         </nav>
-      <p class="mb-0 w-100 text-center mt-2" style="color: rgba(250, 243, 224, 0.45); font-size: 0.75rem; letter-spacing: 0.01em;">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
       </div>
+      <p class="footer-ai-note">Note: Select promotional and menu images used on this website were generated using AI tools for academic demonstration purposes.</p>
     </div>
   </footer>
 

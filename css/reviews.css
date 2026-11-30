@@ -20,7 +20,7 @@ html {
     line-height: 1.6;
 }
 
-/* ── Overall Rating Summary Card ─────────────────────────────────────────── */
+/* -- Overall Rating Summary Card ----------------------------------------- */
 .rating-summary-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -29,7 +29,10 @@ html {
     padding: 1.75rem 2.25rem;
     max-width: 460px;
     box-shadow: var(--shadow-soft);
+<<<<<<< HEAD
     margin-bottom: 2.75rem;
+=======
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 }
 
 .avg-rating-number {
@@ -40,6 +43,7 @@ html {
     line-height: 1;
 }
 
+<<<<<<< HEAD
 /* "Write a review" Button Near the Top */
 #writeReviewBtn {
     min-height: 48px;
@@ -64,6 +68,9 @@ html {
 }
 
 /* ── Submit Your Review Form Card ────────────────────────────────────────── */
+=======
+/* -- Submit Your Review Form Card ---------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .review-form-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -72,7 +79,10 @@ html {
     padding: 2.25rem;
     max-width: 840px;
     box-shadow: var(--shadow-soft);
+<<<<<<< HEAD
     margin-bottom: 2.75rem;
+=======
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 }
 
 /* Three-Step Helper Line Above the Review Form */
@@ -123,7 +133,18 @@ html {
     border-color: var(--color-danger);
 }
 
-/* ── Interactive Star Rating Buttons ─────────────────────────────────────── */
+.review-input option {
+    background-color: var(--color-espresso);
+    color: var(--color-offwhite);
+}
+
+.review-input optgroup {
+    background-color: var(--color-charcoal);
+    color: var(--color-gold);
+    font-weight: 600;
+}
+
+/* -- Interactive Star Rating Buttons ------------------------------------- */
 .star-rating-input {
     display: inline-flex;
     align-items: center;
@@ -163,7 +184,7 @@ html {
     color: var(--color-danger) !important;
 }
 
-/* ── Uploaded Photo Thumbnail ─────────────────────────────────────────────── */
+/* -- Uploaded Photo Thumbnail -------------------------------------------- */
 .photo-preview-wrapper {
     display: flex;
     align-items: center;
@@ -210,7 +231,7 @@ html {
     outline-offset: 3px;
 }
 
-/* ── Filter Buttons & Sort Controls Bar ──────────────────────────────────── */
+/* -- Filter Buttons & Sort Controls Bar ---------------------------------- */
 .controls-bar {
     background-color: var(--color-charcoal);
     border: 1px solid var(--color-border);
@@ -284,7 +305,21 @@ html {
     outline: none;
 }
 
+<<<<<<< HEAD
 /* ── Review Cards (Equal Heights & Structured Rhythm) ────────────────────── */
+=======
+/* Submit button - 44px touch target, focus ring */
+#submitReviewBtn {
+    min-height: 44px;
+}
+
+#submitReviewBtn:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+}
+
+/* -- Review Cards -------------------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .review-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -370,7 +405,7 @@ html {
     margin-top: auto;
 }
 
-/* ── Empty State Message ─────────────────────────────────────────────────── */
+/* -- Empty State Message ------------------------------------------------- */
 .empty-reviews-msg {
     color: var(--color-offwhite);
     font-weight: 600;
@@ -381,7 +416,7 @@ html {
     background-color: var(--color-charcoal);
 }
 
-/* ── Bootstrap Success Toast ─────────────────────────────────────────────── */
+/* -- Bootstrap Success Toast --------------------------------------------- */
 .flavour-toast {
     background-color: var(--color-espresso);
     color: var(--color-offwhite);
@@ -391,7 +426,11 @@ html {
     box-shadow: var(--shadow-card);
 }
 
+<<<<<<< HEAD
 /* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+=======
+/* -- Responsive breakpoints ---------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 @media (max-width: 575.98px) {
     .review-form-card {
         padding: 1.25rem;

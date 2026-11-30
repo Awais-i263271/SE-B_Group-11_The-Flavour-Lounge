@@ -1,11 +1,15 @@
 /* ==========================================================================
    The Flavour Lounge - Shopping Cart Page Styles (Modern Dark Bistro Theme)
+<<<<<<< HEAD
    Reuses shared CSS variables from css/style.css:
      --color-espresso : #181512 (Dark inputs, controls & sticky bar)
      --color-charcoal : #241F1C (Card surfaces)
      --color-offwhite : #FAF3E0 (Primary text & headings)
      --color-orange   : #FF6B00 (Primary buttons & badges)
      --color-gold     : #F59E0B (Prices & secondary accents)
+=======
+   Reuses shared CSS variables from css/style.css
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
    ========================================================================== */
 
 /* Prevent horizontal overflow across all mobile screens */
@@ -13,6 +17,7 @@ html, body {
     overflow-x: hidden;
 }
 
+<<<<<<< HEAD
 .cart-subtitle {
     max-width: 38rem;
     font-size: 1.05rem;
@@ -20,13 +25,20 @@ html, body {
 }
 
 /* ── Cart Item Row & Card ────────────────────────────────────────────────── */
+=======
+/* -- Cart Item Row Card -------------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .cart-item-row {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
+<<<<<<< HEAD
     padding: 1.25rem 1.4rem;
     margin-bottom: 1.25rem;
+=======
+    padding: 1.15rem 1.35rem;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     box-shadow: var(--shadow-soft);
     transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
@@ -43,7 +55,11 @@ html, body {
     object-fit: cover;
     border-radius: var(--radius-md);
     background-color: var(--color-espresso);
+<<<<<<< HEAD
     border: 1px solid rgba(245, 158, 11, 0.25);
+=======
+    border: 1px solid var(--color-border);
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     flex-shrink: 0;
 }
 
@@ -51,7 +67,10 @@ html, body {
 .cart-item-name {
     font-family: var(--font-heading);
     color: var(--color-offwhite);
+<<<<<<< HEAD
     font-size: 1.18rem;
+=======
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     font-weight: 700;
     line-height: 1.35;
     word-break: break-word;
@@ -66,6 +85,7 @@ html, body {
     color: var(--color-gold);
     font-family: var(--font-heading);
     font-weight: 700;
+<<<<<<< HEAD
     font-size: 1.25rem;
 }
 
@@ -74,6 +94,16 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+=======
+    font-size: 1.15rem;
+}
+
+/* -- Quantity Control (+/- buttons) ------------------------------------- */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     background-color: var(--color-espresso);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -119,24 +149,43 @@ html, body {
     color: var(--color-offwhite);
 }
 
+<<<<<<< HEAD
 /* Inline quantity limit error announcement */
 .qty-error {
     color: var(--color-danger);
     font-size: 0.82rem;
+=======
+/* Inline quantity limit error */
+.qty-error {
+    color: var(--color-danger);
+    font-size: 0.8rem;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     font-weight: 600;
     min-height: 1.2rem;
 }
 
+<<<<<<< HEAD
 /* Remove button – Clear, high-contrast & accessible (44px min touch target) */
 .btn-remove {
     background-color: transparent;
     color: var(--color-gold);
     border: 1px solid rgba(245, 158, 11, 0.6);
+=======
+/* Remove button - 44px min touch target */
+.btn-remove {
+    background-color: transparent;
+    color: var(--color-offwhite-muted);
+    border: 1px solid var(--color-border);
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     font-weight: 600;
     font-size: 0.88rem;
     min-height: 44px;
+<<<<<<< HEAD
     min-width: 44px;
     padding: 0.45rem 1rem;
+=======
+    padding: 0.4rem 0.95rem;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     border-radius: 50rem;
     transition: all var(--transition-base);
     white-space: nowrap;
@@ -149,10 +198,16 @@ html, body {
 
 .btn-remove:hover,
 .btn-remove:focus-visible {
+<<<<<<< HEAD
     background-color: var(--color-gold);
     color: var(--color-espresso);
     border-color: var(--color-gold);
     font-weight: 700;
+=======
+    background-color: rgba(255, 123, 123, 0.14);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 }
 
 .btn-remove:focus-visible {
@@ -160,7 +215,11 @@ html, body {
     outline-offset: 3px;
 }
 
+<<<<<<< HEAD
 /* ── Order Summary Card (High Contrast & Clear Visual Hierarchy) ─────────── */
+=======
+/* -- Order Summary Card -------------------------------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .cart-summary-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -191,13 +250,18 @@ html, body {
 
 .summary-divider {
     border-color: var(--color-border);
+<<<<<<< HEAD
     margin: 1.25rem 0;
+=======
+    opacity: 1;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 }
 
 .summary-total {
     color: var(--color-gold);
     font-family: var(--font-heading);
     font-weight: 700;
+<<<<<<< HEAD
     font-size: 1.55rem;
     line-height: 1;
 }
@@ -208,15 +272,25 @@ html, body {
     font-size: 0.9rem;
     font-weight: 600;
 }
+=======
+    font-size: 1.45rem;
+}
+
+/* -- Promo Code Input ---------------------------------------------------- */
+.promo-label { color: var(--color-offwhite); }
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 
 .promo-input {
     background-color: var(--color-espresso);
     color: var(--color-offwhite);
     border: 1px solid var(--color-border);
+<<<<<<< HEAD
     border-radius: var(--radius-md) 0 0 var(--radius-md);
     font-size: 1rem; /* 16px font-size prevents iOS mobile auto-zooming */
     padding: 0.6rem 0.9rem;
     transition: border-color var(--transition-base), box-shadow var(--transition-base);
+=======
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 }
 
 .promo-input::placeholder {
@@ -238,9 +312,15 @@ html, body {
 }
 
 .promo-message.is-error  { color: var(--color-danger); }
+<<<<<<< HEAD
 .promo-message.is-success { color: var(--color-orange); }
 
 /* ── Checkout & Action Buttons – 48px Height, High Contrast ──────────────── */
+=======
+.promo-message.is-success { color: var(--color-gold); }
+
+/* -- Primary & Outline Buttons - 44px min height ------------------------- */
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
 .btn-flavour-primary,
 .btn-flavour-outline,
 .btn-flavour-maroon {
@@ -287,7 +367,7 @@ html, body {
     cursor: not-allowed;
 }
 
-/* ── Empty Cart Card ─────────────────────────────────────────────────────── */
+/* -- Empty Cart Card ----------------------------------------------------- */
 .empty-cart-box {
     background-color: var(--color-charcoal);
     border: 1px dashed rgba(245, 158, 11, 0.35);
@@ -297,6 +377,7 @@ html, body {
     color: var(--color-offwhite);
 }
 
+<<<<<<< HEAD
 .empty-cart-title {
     color: var(--color-offwhite);
     font-family: var(--font-heading);
@@ -363,6 +444,15 @@ html, body {
         grid-template-columns: 84px minmax(180px, 5fr) minmax(140px, 3fr) minmax(110px, 2fr) minmax(100px, 2fr);
         align-items: center;
         gap: 1.25rem;
+=======
+.empty-cart-title  { color: var(--color-offwhite); }
+.empty-cart-badge  { color: var(--color-gold); font-weight: 600; font-size: 0.9rem; }
+
+/* -- Responsive breakpoints ---------------------------------------------- */
+@media (max-width: 575.98px) {
+    .cart-item-row .row > div {
+        width: 100%;
+>>>>>>> c45d05b9bffd4ef2613470d2683225e1d4ba77d3
     }
 
     .cart-item-media {
