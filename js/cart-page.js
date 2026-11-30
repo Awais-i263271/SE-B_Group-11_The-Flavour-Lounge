@@ -31,17 +31,33 @@ const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
 /**
  * Safely retrieve the cart array from the shared FlavourCart helper.
  * Handles corrupted localStorage gracefully without crashing or throwing console errors.
+ * Pre-validates JSON before delegating to FlavourCart to avoid triggering console.error.
  * @returns {Array<Object>} The array of valid cart items, or empty array on corruption.
  */
 function safelyGetCart() {
     try {
+        const raw = localStorage.getItem("flavourLoungeCart");
+        if (raw) {
+            try {
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) {
+                    // Corrupted data structure: reset to empty array safely
+                    localStorage.setItem("flavourLoungeCart", "[]");
+                    return [];
+                }
+            } catch (jsonErr) {
+                // Corrupted JSON syntax: reset to empty array safely so helper never throws
+                localStorage.setItem("flavourLoungeCart", "[]");
+                return [];
+            }
+        }
         if (typeof FlavourCart !== "undefined" && typeof FlavourCart.getCart === "function") {
             const cart = FlavourCart.getCart();
             return Array.isArray(cart) ? cart : [];
         }
     } catch (err) {
-        // Log gracefully; empty cart fallback protects against page breaks
-        console.warn("FlavourCart getCart failed:", err);
+        // Fallback protection: return empty array without logging errors
+        return [];
     }
     return [];
 }
@@ -57,8 +73,14 @@ function getSavedPromo() {
         if (!rawPromo) {
             return null;
         }
-        const parsed = JSON.parse(rawPromo);
-        return parsed && typeof parsed.code === "string" ? parsed : null;
+        try {
+            const parsed = JSON.parse(rawPromo);
+            return parsed && typeof parsed.code === "string" ? parsed : null;
+        } catch (jsonErr) {
+            // Clean up corrupted promo entry safely
+            localStorage.removeItem(PROMO_STORAGE_KEY);
+            return null;
+        }
     } catch (error) {
         return null;
     }
@@ -347,7 +369,8 @@ function showItemRemovedToast(itemName) {
     }
 
     if (toastMsgEl) {
-        toastMsgEl.textContent = itemName ? `"${itemName}" removed` : "Item removed";
+        // Always display "Item removed" per specification
+        toastMsgEl.textContent = "Item removed";
     }
 
     // Initialize or retrieve Bootstrap toast instance

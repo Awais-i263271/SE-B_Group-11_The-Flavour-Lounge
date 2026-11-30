@@ -1,22 +1,38 @@
 /* ==========================================================================
    The Flavour Lounge - Special Deals Page Styles (Modern Dark Bistro Theme)
-   Reuses shared CSS variables from css/style.css
+   Reuses shared CSS variables from css/style.css:
+     --color-espresso : #181512 (Dark accents & backgrounds)
+     --color-charcoal : #241F1C (Card surfaces)
+     --color-offwhite : #FAF3E0 (Primary text & headings)
+     --color-orange   : #FF6B00 (Primary buttons & badges)
+     --color-gold     : #F59E0B (Prices, ratings, and borders)
    ========================================================================== */
 
-/* ── Responsive helpers ─────────────────────────────────────────────────── */
-.deals-subtitle { max-width: 38rem; }
+/* ── Section & Subtitle Spacing ──────────────────────────────────────────── */
+.deals-subtitle {
+    max-width: 38rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
 
-/* ── Category Filter Pills ───────────────────────────────────────────────── */
+/* ── Category Filter Pills Bar ───────────────────────────────────────────── */
+#categoryFilters {
+    margin-bottom: 2rem;
+}
+
 .filter-btn {
     background-color: var(--color-espresso);
     color: var(--color-offwhite);
     border: 1px solid var(--color-border);
     border-radius: 50rem;
-    min-height: 44px;
-    padding: 0.45rem 1.2rem;
+    min-height: 46px;
+    padding: 0.55rem 1.35rem;
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
     transition: all var(--transition-base);
+    cursor: pointer;
+    touch-action: manipulation;
 }
 
 .filter-btn:hover,
@@ -25,6 +41,8 @@
     background-color: var(--color-orange);
     border-color: var(--color-orange);
     color: var(--color-offwhite);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3);
 }
 
 .filter-btn:focus-visible {
@@ -32,7 +50,7 @@
     outline-offset: 3px;
 }
 
-/* ── Deal Cards ──────────────────────────────────────────────────────────── */
+/* ── Deal Cards (Equal Heights & Structured Layout) ───────────────────────── */
 .deal-card {
     background-color: var(--color-charcoal);
     color: var(--color-offwhite);
@@ -40,6 +58,9 @@
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
@@ -49,82 +70,139 @@
     border-color: rgba(245, 158, 11, 0.45);
 }
 
+/* Card Media (Consistent Image Heights Across All Cards) */
 .deal-img-wrapper {
     position: relative;
+    overflow: hidden;
     background-color: var(--color-espresso);
 }
 
 .deal-img {
     width: 100%;
-    height: 200px;
+    height: 210px;
     object-fit: cover;
     display: block;
     background-color: var(--color-espresso);
+    transition: transform 0.35s ease;
 }
 
-/* Discount Percentage Badge */
+.deal-card:hover .deal-img {
+    transform: scale(1.04);
+}
+
+/* High-Contrast Discount Percentage Badge */
 .discount-badge {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     background-color: var(--color-orange);
     color: var(--color-offwhite);
     font-weight: 700;
-    font-size: 0.82rem;
-    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.85rem;
     border-radius: 50rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.02em;
+}
+
+/* Card Body (Vertical Rhythm & Equal Height Flex Spacing) */
+.deal-card .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    padding: 1.5rem;
 }
 
 /* Category Label & Star Rating */
 .category-tag {
     color: var(--color-gold);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
 }
 
 .star-rating {
     color: var(--color-gold);
-    font-size: 0.88rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
 }
 
-/* Availability Badge */
+/* Availability Status Badge */
 .status-badge {
     background-color: var(--color-espresso);
     color: var(--color-gold);
-    border: 1px solid rgba(245, 158, 11, 0.35);
-    font-size: 0.75rem;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-size: 0.8rem;
     font-weight: 600;
-    padding: 0.25rem 0.65rem;
+    padding: 0.3rem 0.75rem;
     border-radius: 50rem;
+    letter-spacing: 0.02em;
 }
 
-.deal-title { color: var(--color-offwhite); }
+/* Clear Headings & Descriptive Items */
+.deal-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-offwhite);
+    line-height: 1.35;
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+}
 
 .deal-items {
     color: var(--color-offwhite-muted);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    flex-grow: 1;
+    min-height: 3.6rem;
+    margin-bottom: 1rem;
 }
 
-/* Price Display */
-.old-price {
-    color: var(--color-offwhite-muted);
-    text-decoration: line-through;
-    font-size: 0.92rem;
+/* Price Display (Clear Visual Hierarchy) */
+.deal-price-row {
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.85rem;
+    margin-top: auto;
+    margin-bottom: 1rem;
 }
 
 .new-price {
     color: var(--color-gold);
     font-family: var(--font-heading);
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     font-weight: 700;
+    line-height: 1.1;
 }
 
-/* "Add to Cart" button – 44px min touch target, visible focus */
+.old-price {
+    color: rgba(250, 243, 224, 0.62);
+    text-decoration: line-through;
+    font-size: 0.95rem;
+    margin-left: 0.4rem;
+}
+
+/* "Add to Cart" Button – Larger, Clearer & Accessible (48px Height) */
 .btn-add-deal {
-    min-height: 44px;
+    min-height: 48px;
+    padding: 0.7rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+}
+
+.btn-add-deal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 107, 0, 0.35);
 }
 
 .btn-add-deal:focus-visible,
@@ -135,30 +213,33 @@
     outline-offset: 3px;
 }
 
-/* Empty Filter Message */
+/* ── Empty Filter Message ─────────────────────────────────────────────────── */
 .empty-deals-msg {
     color: var(--color-offwhite);
     font-weight: 600;
-    font-size: 1.05rem;
-    padding: 2.25rem 1rem;
+    font-size: 1.1rem;
+    padding: 3rem 1.5rem;
     border: 1px dashed rgba(245, 158, 11, 0.35);
     border-radius: var(--radius-lg);
     background-color: var(--color-charcoal);
 }
 
-/* Bootstrap Toast */
+/* ── Bootstrap Toast Notification ────────────────────────────────────────── */
 .flavour-toast {
     background-color: var(--color-espresso);
     color: var(--color-offwhite);
     border: 2px solid var(--color-orange);
     font-weight: 600;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
 }
 
-/* ── Responsive breakpoints ─────────────────────────────────────────────── */
+/* ── Responsive Breakpoints ──────────────────────────────────────────────── */
 @media (max-width: 575.98px) {
     #categoryFilters {
         flex-direction: column;
         align-items: stretch;
+        gap: 0.5rem;
     }
 
     #categoryFilters .filter-btn {
@@ -166,5 +247,11 @@
         text-align: center;
     }
 
-    .deal-img { height: 170px; }
+    .deal-img {
+        height: 180px;
+    }
+
+    .deal-card .card-body {
+        padding: 1.25rem;
+    }
 }
